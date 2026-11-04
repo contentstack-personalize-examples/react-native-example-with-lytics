@@ -7,20 +7,20 @@ import { HomeScreen } from './src/screens/HomeScreen';
 import { RewardsScreen } from './src/screens/RewardsScreen';
 import { SignInScreen } from './src/screens/SignInScreen';
 import { colors } from './src/theme';
-import { useNimbus } from './src/useNimbus';
+import { useDemoApp } from './src/useDemoApp';
 
 export default function App() {
   const result = useMemo(() => parseConfig(readEnv()), []);
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      {result.ok ? <NimbusApp config={result.config} /> : <ConfigErrors errors={result.errors} />}
+      {result.ok ? <DemoApp config={result.config} /> : <ConfigErrors errors={result.errors} />}
     </View>
   );
 }
 
-function NimbusApp({ config }: { config: DemoConfig }) {
-  const { state, signIn, signOut, reload, joinRewards, leaveRewards } = useNimbus(config);
+function DemoApp({ config }: { config: DemoConfig }) {
+  const { state, signIn, signOut, reload, joinRewards, leaveRewards } = useDemoApp(config);
   const [screen, setScreen] = useState<'home' | 'rewards'>('home');
 
   if (!state.ready) {
@@ -47,7 +47,7 @@ function NimbusApp({ config }: { config: DemoConfig }) {
     >
       <View style={styles.page}>
         <View style={styles.header}>
-          <Text style={styles.logo}>☁ Nimbus Air</Text>
+          <Text style={styles.logo}>☁ FlyStride</Text>
           <Pressable onPress={signOutAndGoHome} accessibilityRole="button">
             <Text style={styles.signOut}>Sign out</Text>
           </Pressable>

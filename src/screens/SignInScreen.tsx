@@ -24,7 +24,7 @@ export function SignInScreen({ onSignIn }: Props) {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.logo}>☁ Nimbus Air</Text>
+      <Text style={styles.logo}>☁ FlyStride</Text>
       <Text style={styles.title}>Sign in</Text>
       <Text style={styles.label}>Email</Text>
       <TextInput

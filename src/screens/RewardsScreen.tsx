@@ -35,7 +35,7 @@ export function RewardsScreen({ isMember, onJoin, onLeave, onBack }: Props) {
 
       {isMember ? (
         <>
-          <Text style={styles.title}>You're a Nimbus Rewards member</Text>
+          <Text style={styles.title}>You're a FlyStride Rewards member</Text>
           <Text style={styles.body}>
             Enjoy lounge access, priority boarding and bonus miles on every flight. Your benefits apply
             to your next booking automatically.
@@ -43,7 +43,7 @@ export function RewardsScreen({ isMember, onJoin, onLeave, onBack }: Props) {
         </>
       ) : (
         <>
-          <Text style={styles.title}>Join Nimbus Rewards</Text>
+          <Text style={styles.title}>Join FlyStride Rewards</Text>
           <Text style={styles.body}>
             Membership is free. Members get lounge access, priority boarding, and bonus miles on every
             flight, plus early access to seasonal fares.
@@ -64,7 +64,7 @@ export function RewardsScreen({ isMember, onJoin, onLeave, onBack }: Props) {
             {busy ? (
               <ActivityIndicator color={colors.sky} />
             ) : (
-              <Text style={[styles.buttonText, { color: colors.sky }]}>Leave Nimbus Rewards</Text>
+              <Text style={[styles.buttonText, { color: colors.sky }]}>Leave FlyStride Rewards</Text>
             )}
           </Pressable>
         )

@@ -1,19 +1,19 @@
 # Personalize example - React Native with Lytics
 
-React Native (Expo) app to demo Personalize with Lytics audiences, for a fictional airline, Nimbus Air. The same code runs on a phone (Expo Go) and in the browser.
+React Native (Expo) app to demo Personalize with Lytics audiences, for a fictional airline, FlyStride. The same code runs on a phone (Expo Go) and in the browser.
 
 The app doesn't use the Lytics JS Tag. It sends the signed-in user's email to Personalize, and Personalize looks up the user's Lytics audiences on the server.
 
 | Web | Phone |
 |---|---|
-| ![Nimbus Air home page in the browser](docs/screenshots/web-home.png) | ![Nimbus Air home page on a phone](docs/screenshots/phone-home.png) |
+| ![FlyStride home page in the browser](docs/screenshots/web-home.png) | ![FlyStride home page on a phone](docs/screenshots/phone-home.png) |
 
 ## How it works
 
 1. The user signs in with their email.
 2. The app fetches the user's experiences with the [Personalize Edge SDK](https://www.npmjs.com/package/@contentstack/personalize-edge-sdk), passing `lyticsIdField: 'email'` and `lyticsIdValue`. Personalize looks up the user's Lytics audiences itself.
 3. The app keeps the Personalize user UID (on the device, or in localStorage on web) and sends it on every later request.
-4. When the user joins **Nimbus Rewards**, the app sends a Lytics event (`POST /c/{account}/{stream}`, no API key needed). Lytics adds the user to the rewards segment, and the home page shows the members' offer within seconds.
+4. When the user joins **FlyStride Rewards**, the app sends a Lytics event (`POST /c/{account}/{stream}`, no API key needed). Lytics adds the user to the rewards segment, and the home page shows the members' offer within seconds.
 
 ## Setting up Lytics and Personalize
 
@@ -27,8 +27,8 @@ First, add the environment variables by creating a `.env` file. You can copy the
 `EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID`: The Personalize project UID.
 `EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID`: The Short UID of the home page experience.
 `EXPO_PUBLIC_LYTICS_ACCOUNT_ID`: The Lytics account ID.
-`EXPO_PUBLIC_LYTICS_JOIN_EVENT`: The event sent when a user joins Nimbus Rewards, as a JSON object, for example `{"event":"rewards_join","rewards_member":"true"}`. The app adds the user's email.
-`EXPO_PUBLIC_LYTICS_LEAVE_EVENT` (optional): The event sent when a user leaves Nimbus Rewards. Leave it empty to hide the option.
+`EXPO_PUBLIC_LYTICS_JOIN_EVENT`: The event sent when a user joins FlyStride Rewards, as a JSON object, for example `{"event":"rewards_join","rewards_member":"true"}`. The app adds the user's email.
+`EXPO_PUBLIC_LYTICS_LEAVE_EVENT` (optional): The event sent when a user leaves FlyStride Rewards. Leave it empty to hide the option.
 
 If you're not working with the AWS NA production environment, you can set the following environment variables:
 
@@ -65,8 +65,8 @@ After you change `.env`, restart with `npx expo start --clear`.
 
 ## Starting over
 
-**Sign out** clears the stored user on the device. To see the default content again, sign in with an email Lytics hasn't seen, or leave Nimbus Rewards.
+**Sign out** clears the stored user on the device. To see the default content again, sign in with an email Lytics hasn't seen, or leave FlyStride Rewards.
 
 # Personalize the content
 
-Once the above is set up, sign in, join Nimbus Rewards from the home page, and watch the home page switch to the members' offer. Create more experiences in your Personalize project to personalize further.
+Once the above is set up, sign in, join FlyStride Rewards from the home page, and watch the home page switch to the members' offer. Create more experiences in your Personalize project to personalize further.

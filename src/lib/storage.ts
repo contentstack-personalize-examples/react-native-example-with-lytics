@@ -11,7 +11,7 @@ export type StoredUser = {
   isRewardsMember: boolean;
 };
 
-const KEY = 'nimbus-air-user';
+const KEY = 'flystride-user';
 
 export async function loadUser(): Promise<StoredUser | null> {
   const raw = await AsyncStorage.getItem(KEY);

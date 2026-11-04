@@ -1,5 +1,5 @@
 /**
- * Home screen content for the fictional airline Nimbus Air.
+ * Home screen content for the fictional airline FlyStride.
  *
  * The demo uses a local map instead of the Delivery API, so it runs without a stack.
  * `null` (no active variant) shows the default content. Any other variant shows the
@@ -15,7 +15,7 @@ export type HeroContent = {
 
 export const defaultContent: HeroContent = {
   badge: 'Welcome aboard',
-  title: 'Fly further with Nimbus Air',
+  title: 'Fly further with FlyStride',
   body: 'Book early and save on flights to 120 destinations.',
   cta: 'Search flights',
   accent: '#3a6ea5',
@@ -24,7 +24,7 @@ export const defaultContent: HeroContent = {
 export const targetedContent: HeroContent = {
   badge: 'Just for you',
   title: 'Your lounge pass is ready',
-  body: 'As a Nimbus Rewards member, your next trip includes lounge access and priority boarding.',
+  body: 'As a FlyStride Rewards member, your next trip includes lounge access and priority boarding.',
   cta: 'Claim your perks',
   accent: '#b5651d',
 };

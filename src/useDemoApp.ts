@@ -26,7 +26,7 @@ const initialState: AppState = {
   error: null,
 };
 
-export function useNimbus(config: DemoConfig) {
+export function useDemoApp(config: DemoConfig) {
   const [state, setState] = useState<AppState>(initialState);
   const session = useRef(0); // bumped on sign-out, so a running content check stops
   const userRef = useRef<StoredUser | null>(null);
@@ -85,7 +85,7 @@ export function useNimbus(config: DemoConfig) {
   );
 
   /**
-   * Joins or leaves Nimbus Rewards: tells Lytics, then checks Personalize until the home page
+   * Joins or leaves FlyStride Rewards: tells Lytics, then checks Personalize until the home page
    * content changes. Personalize reads the new Lytics audience server-side within seconds.
    */
   const setRewardsMember = useCallback(

@@ -45,7 +45,7 @@ export function HomeScreen({ variant, loading, updating, error, isRewardsMember,
       </View>
 
       <Pressable onPress={onOpenRewards} accessibilityRole="button" style={styles.rewards}>
-        <Text style={styles.rewardsTitle}>Nimbus Rewards</Text>
+        <Text style={styles.rewardsTitle}>FlyStride Rewards</Text>
         <Text style={styles.rewardsBody}>
           {isRewardsMember
             ? 'You are a member. See your benefits.'
