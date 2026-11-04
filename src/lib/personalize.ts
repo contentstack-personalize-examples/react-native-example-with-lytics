@@ -11,16 +11,16 @@
  */
 import Personalize from '@contentstack/personalize-edge-sdk';
 
-import type { DemoConfig } from './config';
+import type { AppConfig } from './config';
 
 export type VariantResult = {
   userUid: string;
-  /** The active variant short UID for the demo experience; `null` means the default content. */
+  /** The active variant short UID for the home page experience; `null` means the default content. */
   variant: string | null;
 };
 
 type PersonalizeConfig = Pick<
-  DemoConfig,
+  AppConfig,
   'personalizeProjectUid' | 'personalizeEdgeApiUrl' | 'experienceShortUid' | 'lyticsIdField'
 >;
 

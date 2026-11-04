@@ -6,7 +6,7 @@
  * These values end up in the app bundle: never put a secret in them.
  */
 
-export type DemoConfig = {
+export type AppConfig = {
   personalizeProjectUid: string;
   personalizeEdgeApiUrl: string;
   experienceShortUid: string;
@@ -48,13 +48,13 @@ const REQUIRED = [
   'EXPO_PUBLIC_LYTICS_JOIN_EVENT',
 ] as const;
 
-export type ConfigResult = { ok: true; config: DemoConfig } | { ok: false; errors: string[] };
+export type ConfigResult = { ok: true; config: AppConfig } | { ok: false; errors: string[] };
 
 function parseEventJson(name: string, value: string, errors: string[]) {
   try {
     const parsed = JSON.parse(value);
     if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      errors.push(`${name} must be a JSON object, for example {"demo_join":"true"}`);
+      errors.push(`${name} must be a JSON object, for example {"rewards_member":"true"}`);
       return null;
     }
     return parsed as Record<string, unknown>;

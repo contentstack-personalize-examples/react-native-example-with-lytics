@@ -29,8 +29,8 @@ describe('Lytics URLs', () => {
 
 describe('eventBody', () => {
   it('adds the identity field, which overrides the payload', () => {
-    expect(eventBody(config, 'me@x.example', { demo_join: 'true', email: 'other' })).toEqual({
-      demo_join: 'true',
+    expect(eventBody(config, 'me@x.example', { rewards_member: 'true', email: 'other' })).toEqual({
+      rewards_member: 'true',
       email: 'me@x.example',
     });
   });
@@ -47,11 +47,11 @@ describe('encodeEventForm', () => {
 describe('sendLyticsEvent', () => {
   it('posts a form-encoded event to the collect endpoint, so browsers skip the CORS preflight', async () => {
     const fetchMock = jest.fn().mockResolvedValue(response(202));
-    await sendLyticsEvent(config, 'me@x.example', { demo_join: 'true' }, fetchMock);
+    await sendLyticsEvent(config, 'me@x.example', { rewards_member: 'true' }, fetchMock);
     expect(fetchMock).toHaveBeenCalledWith('https://staging.lytics.io/c/acct/default', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'demo_join=true&email=me%40x.example',
+      body: 'rewards_member=true&email=me%40x.example',
     });
   });
 

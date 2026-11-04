@@ -41,7 +41,7 @@ export async function watchForVariantChange<T>(options: WatchOptions<T>): Promis
     try {
       result = await options.poll();
     } catch {
-      // A failed poll (a network blip on a phone) doesn't end the demo; the next poll retries.
+      // A failed poll (a network blip on a phone) doesn't stop the check; the next poll retries.
       result = undefined;
     }
     polls += 1;

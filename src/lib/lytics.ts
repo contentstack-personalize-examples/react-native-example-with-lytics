@@ -3,10 +3,10 @@
  * the Lytics JS Tag posts to, and needs no API key. The app never loads the JS Tag: Personalize
  * reads the user's Lytics audiences server-side.
  */
-import type { DemoConfig } from './config';
+import type { AppConfig } from './config';
 
 type LyticsConfig = Pick<
-  DemoConfig,
+  AppConfig,
   'lyticsApiUrl' | 'lyticsAccountId' | 'lyticsCollectStream' | 'lyticsIdField'
 >;
 

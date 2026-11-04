@@ -40,5 +40,5 @@ yarn-error.*
 /ios
 /android
 
-# env files (credentials and demo IDs live here, never commit them)
+# env files (credentials and project IDs live here, never commit them)
 .env

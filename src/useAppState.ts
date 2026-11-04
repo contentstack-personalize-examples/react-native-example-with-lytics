@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { DemoConfig } from './lib/config';
+import type { AppConfig } from './lib/config';
 import { sendLyticsEvent } from './lib/lytics';
 import { clearBrowserState, fetchVariant } from './lib/personalize';
 import { clearUser, loadUser, saveUser, type StoredUser } from './lib/storage';
@@ -26,7 +26,7 @@ const initialState: AppState = {
   error: null,
 };
 
-export function useDemoApp(config: DemoConfig) {
+export function useAppState(config: AppConfig) {
   const [state, setState] = useState<AppState>(initialState);
   const session = useRef(0); // bumped on sign-out, so a running content check stops
   const userRef = useRef<StoredUser | null>(null);

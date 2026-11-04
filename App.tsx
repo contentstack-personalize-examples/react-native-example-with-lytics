@@ -2,25 +2,25 @@ import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { parseConfig, readEnv, type DemoConfig } from './src/lib/config';
+import { parseConfig, readEnv, type AppConfig } from './src/lib/config';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { RewardsScreen } from './src/screens/RewardsScreen';
 import { SignInScreen } from './src/screens/SignInScreen';
 import { colors } from './src/theme';
-import { useDemoApp } from './src/useDemoApp';
+import { useAppState } from './src/useAppState';
 
 export default function App() {
   const result = useMemo(() => parseConfig(readEnv()), []);
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      {result.ok ? <DemoApp config={result.config} /> : <ConfigErrors errors={result.errors} />}
+      {result.ok ? <MainApp config={result.config} /> : <ConfigErrors errors={result.errors} />}
     </View>
   );
 }
 
-function DemoApp({ config }: { config: DemoConfig }) {
-  const { state, signIn, signOut, reload, joinRewards, leaveRewards } = useDemoApp(config);
+function MainApp({ config }: { config: AppConfig }) {
+  const { state, signIn, signOut, reload, joinRewards, leaveRewards } = useAppState(config);
   const [screen, setScreen] = useState<'home' | 'rewards'>('home');
 
   if (!state.ready) {

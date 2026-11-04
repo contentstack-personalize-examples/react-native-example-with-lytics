@@ -4,7 +4,7 @@ const base = {
   EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID: 'proj',
   EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID: 'E',
   EXPO_PUBLIC_LYTICS_ACCOUNT_ID: 'acct',
-  EXPO_PUBLIC_LYTICS_JOIN_EVENT: '{"demo_join":"true"}',
+  EXPO_PUBLIC_LYTICS_JOIN_EVENT: '{"rewards_member":"true"}',
 };
 
 describe('parseConfig', () => {
@@ -20,7 +20,7 @@ describe('parseConfig', () => {
         lyticsApiUrl: 'https://api.lytics.io',
         lyticsCollectStream: 'default',
         lyticsIdField: 'email',
-        joinEvent: { demo_join: 'true' },
+        joinEvent: { rewards_member: 'true' },
         leaveEvent: null,
         pollIntervalMs: 1500,
         pollTimeoutMs: 60000,
@@ -33,11 +33,11 @@ describe('parseConfig', () => {
       ...base,
       EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EDGE_API_URL: 'https://edge.example.com/',
       EXPO_PUBLIC_LYTICS_API_URL: 'https://lytics.example.com//',
-      EXPO_PUBLIC_LYTICS_LEAVE_EVENT: '{"demo_join":"false"}',
+      EXPO_PUBLIC_LYTICS_LEAVE_EVENT: '{"rewards_member":"false"}',
     });
     expect(result.ok && result.config.personalizeEdgeApiUrl).toBe('https://edge.example.com');
     expect(result.ok && result.config.lyticsApiUrl).toBe('https://lytics.example.com');
-    expect(result.ok && result.config.leaveEvent).toEqual({ demo_join: 'false' });
+    expect(result.ok && result.config.leaveEvent).toEqual({ rewards_member: 'false' });
   });
 
   it('lists every missing required variable', () => {

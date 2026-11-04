@@ -1,7 +1,7 @@
 /**
  * Home screen content for the fictional airline FlyStride.
  *
- * The demo uses a local map instead of the Delivery API, so it runs without a stack.
+ * The app uses a local map instead of the Delivery API, so it runs without a stack.
  * `null` (no active variant) shows the default content. Any other variant shows the
  * audience-targeted content; add entries to `byVariant` to give variants their own copy.
  */

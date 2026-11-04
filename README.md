@@ -1,12 +1,12 @@
 # Personalize example - React Native with Lytics
 
-React Native (Expo) app to demo Personalize with Lytics audiences, for a fictional airline, FlyStride. The same code runs on a phone (Expo Go) and in the browser.
+A React Native (Expo) app for a fictional airline, FlyStride, that personalizes its content with Lytics audiences through Contentstack Personalize. The same code runs on a phone and in the browser.
 
 The app doesn't use the Lytics JS Tag. It sends the signed-in user's email to Personalize, and Personalize looks up the user's Lytics audiences on the server.
 
-| Web | Phone |
+| Phone | Web |
 |---|---|
-| ![FlyStride home page in the browser](docs/screenshots/web-home.png) | ![FlyStride home page on a phone](docs/screenshots/phone-home.png) |
+| ![FlyStride home page on a phone](docs/screenshots/phone-home.png) | ![FlyStride home page in the browser](docs/screenshots/web-home.png) |
 
 ## How it works
 
