@@ -24,13 +24,14 @@ export function SignInScreen({ onSignIn }: Props) {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.logo}>☁ FlyStride</Text>
       <Text style={styles.title}>Sign in</Text>
+      <Text style={styles.subtitle}>Sign in to see your trips and offers.</Text>
       <Text style={styles.label}>Email</Text>
       <TextInput
         value={email}
         onChangeText={setEmail}
         placeholder="you@example.com"
+        placeholderTextColor={colors.muted}
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="email"
@@ -52,31 +53,24 @@ export function SignInScreen({ onSignIn }: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: {
-    width: '100%',
-    maxWidth: 420,
-    alignSelf: 'center',
-    backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 24,
-    gap: 8,
-  },
-  logo: { fontSize: 18, fontWeight: '700', color: colors.sky },
-  title: { fontSize: 26, fontWeight: '700', color: colors.ink, marginBottom: 8 },
+  wrap: { padding: 20, gap: 8 },
+  title: { fontSize: 26, fontWeight: '700', color: colors.ink },
+  subtitle: { fontSize: 14, color: colors.muted, marginBottom: 12 },
   label: { fontSize: 14, color: colors.muted },
   input: {
+    backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: 6,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 16,
     color: colors.ink,
   },
   button: {
     marginTop: 12,
-    backgroundColor: colors.sky,
-    borderRadius: 10,
+    backgroundColor: colors.navy,
+    borderRadius: 6,
     paddingVertical: 14,
     alignItems: 'center',
   },

@@ -4,16 +4,18 @@ A React Native (Expo) app for a fictional airline, FlyStride, that personalizes 
 
 The app doesn't use the Lytics JS Tag. It sends the signed-in user's email to Personalize, and Personalize looks up the user's Lytics audiences on the server.
 
-| Phone | Web |
-|---|---|
-| ![FlyStride home page on a phone](docs/screenshots/phone-home.png) | ![FlyStride home page in the browser](docs/screenshots/web-home.png) |
+| Home | Trip details | My account |
+|---|---|---|
+| ![Home page with the trip card and a personalized offer](docs/screenshots/phone-home.png) | ![Trip details](docs/screenshots/phone-trip.png) | ![My account with FlyStride Rewards](docs/screenshots/phone-account.png) |
+
+The app has three tabs: **Home** (the upcoming trip and a personalized offer), **My trips** (trip details) and **Account** (FlyStride Rewards membership and sign out). In a browser, it shows at phone width.
 
 ## How it works
 
 1. The user signs in with their email.
 2. The app fetches the user's experiences with the [Personalize Edge SDK](https://www.npmjs.com/package/@contentstack/personalize-edge-sdk), passing `lyticsIdField: 'email'` and `lyticsIdValue`. Personalize looks up the user's Lytics audiences itself.
 3. The app keeps the Personalize user UID (on the device, or in localStorage on web) and sends it on every later request.
-4. When the user joins **FlyStride Rewards**, the app sends a Lytics event (`POST /c/{account}/{stream}`, no API key needed). Lytics adds the user to the rewards segment, and Personalize serves the members' offer the next time the app loads the home page.
+4. When the user joins **FlyStride Rewards** from the Account tab, the app sends a Lytics event (`POST /c/{account}/{stream}`, no API key needed). Lytics adds the user to the rewards segment, and Personalize serves the members' offer in the home page's offer card the next time the app loads it.
 
 ## Setting up Lytics and Personalize
 
@@ -69,4 +71,4 @@ After you change `.env`, restart with `npx expo start --clear`.
 
 # Personalize the content
 
-Once the above is set up, sign in and join FlyStride Rewards from the home page. The home page shows the members' offer once Lytics has added the user to the segment, which takes a few seconds. Pull down on the home page to reload it. Create more experiences in your Personalize project to personalize further.
+Once the above is set up, sign in and join FlyStride Rewards from the Account tab (or the offer card on the home page). The home page shows the members' offer once Lytics has added the user to the segment, which takes a few seconds. Opening the Home tab, or pulling down on it, reloads the offer. Create more experiences in your Personalize project to personalize further.
