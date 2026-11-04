@@ -84,8 +84,6 @@ After you change `.env`, restart Expo with `npx expo start --clear` so the new v
 
 ## Running the demo
 
-See [DEMO-SCRIPT.md](DEMO-SCRIPT.md) for a 3–5 minute talk track.
-
 1. **Sign in.** A new demo identity is filled in, so Lytics has never seen the user. The home screen shows the default content.
 2. **Join audience.** The app sends the join event and polls. When the edge sees the segment membership, the targeted content appears, and the panel shows the time it took.
 3. **Leave audience** (if configured) brings the default content back.
