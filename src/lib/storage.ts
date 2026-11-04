@@ -1,14 +1,17 @@
 /**
- * Demo user state, kept across app restarts. AsyncStorage uses localStorage on web.
+ * The signed-in user, kept across app restarts. AsyncStorage uses localStorage on web.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type StoredUser = {
+  /** The user's Lytics identity, for example their email address. */
   lyticsId: string;
+  /** The Personalize user UID the edge returned, sent on every later request. */
   userUid: string | null;
+  isRewardsMember: boolean;
 };
 
-const KEY = 'nimbus-air-demo-user';
+const KEY = 'nimbus-air-user';
 
 export async function loadUser(): Promise<StoredUser | null> {
   const raw = await AsyncStorage.getItem(KEY);
@@ -16,7 +19,11 @@ export async function loadUser(): Promise<StoredUser | null> {
   try {
     const parsed = JSON.parse(raw);
     if (typeof parsed?.lyticsId !== 'string') return null;
-    return { lyticsId: parsed.lyticsId, userUid: typeof parsed.userUid === 'string' ? parsed.userUid : null };
+    return {
+      lyticsId: parsed.lyticsId,
+      userUid: typeof parsed.userUid === 'string' ? parsed.userUid : null,
+      isRewardsMember: parsed.isRewardsMember === true,
+    };
   } catch {
     return null;
   }
@@ -28,10 +35,4 @@ export async function saveUser(user: StoredUser): Promise<void> {
 
 export async function clearUser(): Promise<void> {
   await AsyncStorage.removeItem(KEY);
-}
-
-/** A new, unique demo identity, so every run starts as a user Lytics has never seen. */
-export function newDemoLyticsId(now: number = Date.now()): string {
-  const suffix = Math.random().toString(36).slice(2, 8);
-  return `demo-${now}-${suffix}@nimbus-air.example`;
 }

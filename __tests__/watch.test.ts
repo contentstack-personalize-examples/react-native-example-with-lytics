@@ -1,4 +1,4 @@
-import { formatSeconds, watchForVariantChange } from '../src/lib/watch';
+import { watchForVariantChange } from '../src/lib/watch';
 
 /** A fake clock: each sleep advances time by the slept amount. */
 function fakeClock(start = 1000) {
@@ -101,11 +101,5 @@ describe('watchForVariantChange', () => {
       sleep: clock.sleep,
     });
     expect(outcome).toEqual({ status: 'cancelled', polls: 1 });
-  });
-});
-
-describe('formatSeconds', () => {
-  it('formats milliseconds as seconds with one decimal', () => {
-    expect(formatSeconds(4321)).toBe('4.3 s');
   });
 });

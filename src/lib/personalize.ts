@@ -44,21 +44,11 @@ export async function fetchVariant(
 
 /**
  * On web the SDK also writes the user UID to a cookie, and reads it back when no UID is
- * passed. Remove it on reset so a new demo user really starts fresh.
+ * passed. Remove it on sign-out so the next user starts fresh.
  */
 export function clearBrowserState(): void {
   if (typeof document === 'undefined') return;
   for (const name of ['cs-personalize-user-uid', 'cs-personalize-manifest']) {
     document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
   }
-}
-
-/**
- * The `cs-lytics-audiences` cookie (set by the Lytics JS Tag integration) makes the SDK send
- * `X-Live-Attributes`, which takes priority over the server-side fetch. The demo needs a clean
- * browser, so the presenter panel warns when the cookie is present.
- */
-export function hasLyticsAudiencesCookie(): boolean {
-  if (typeof document === 'undefined' || typeof document.cookie !== 'string') return false;
-  return document.cookie.split(';').some((c) => c.trim().startsWith('cs-lytics-audiences='));
 }

@@ -1,60 +1,41 @@
 # Personalize example - React Native with Lytics
 
-React Native (Expo) app to demo Personalize targeting with Lytics audiences resolved **server-side**: no Lytics JS Tag, no `seerid` cookie. The same code runs in the browser and on a phone (Expo Go).
+React Native (Expo) app to demo Personalize with Lytics audiences, for a fictional airline, Nimbus Air. The same code runs on a phone (Expo Go) and in the browser.
 
-The app is a fictional airline, Nimbus Air. A presenter panel next to the app shows what happens at each step: the Lytics ID, the Personalize user UID, Lytics segment membership, the active variant, and the time from the Lytics event to the variant change.
+The app doesn't use the Lytics JS Tag. It sends the signed-in user's email to Personalize, and Personalize looks up the user's Lytics audiences on the server.
 
-| Web | Phone width |
+| Web | Phone |
 |---|---|
-| ![The app in the browser, showing the default content and the presenter panel](docs/screenshots/web-default-variant.png) | ![The app at phone width, showing the default content](docs/screenshots/phone-default-variant.png) |
+| ![Nimbus Air home page in the browser](docs/screenshots/web-home.png) | ![Nimbus Air home page on a phone](docs/screenshots/phone-home.png) |
 
 ## How it works
 
-1. The user signs in with a Lytics identity (by default an email address).
-2. The app fetches the Personalize manifest through the [Personalize Edge SDK](https://www.npmjs.com/package/@contentstack/personalize-edge-sdk), passing `lyticsIdField` / `lyticsIdValue`. The SDK sends them as the `X-Lytics-Id-Field` / `X-Lytics-Id-Value` headers, and the edge looks up the user's Lytics audiences itself.
-3. The app stores the `X-CS-Personalize-User-Uid` the edge returns (AsyncStorage on a phone, localStorage on web) and sends it on every later request.
-4. **Join audience** sends a Lytics event that puts the user into the segment. The app then polls the manifest until the variant changes, and shows how long that took.
-
-The two Lytics calls go straight to Lytics and need no API key:
-
-| Call | Endpoint |
-|---|---|
-| Send an event | `POST {LYTICS_API_URL}/c/{ACCOUNT_ID}/{STREAM}` (form-encoded, like the JS Tag) |
-| Read segment membership | `GET {LYTICS_API_URL}/api/me/{ACCOUNT_ID}/{ID_FIELD}/{ID}?segments=true` |
-
-Targeting applies from the second manifest request onward: the first request after the event starts the edge's Lytics refresh, and a later one reads the result. The app's polling covers this.
+1. The user signs in with their email.
+2. The app fetches the user's experiences with the [Personalize Edge SDK](https://www.npmjs.com/package/@contentstack/personalize-edge-sdk), passing `lyticsIdField: 'email'` and `lyticsIdValue`. Personalize looks up the user's Lytics audiences itself.
+3. The app keeps the Personalize user UID (on the device, or in localStorage on web) and sends it on every later request.
+4. When the user joins **Nimbus Rewards**, the app sends a Lytics event (`POST /c/{account}/{stream}`, no API key needed). Lytics adds the user to the rewards segment, and the home page shows the members' offer within seconds.
 
 ## Setting up Lytics and Personalize
 
-You need:
-
-- A Lytics account, and a segment that the join event puts a user into. Mark the segment as **API accessible** in Lytics, or it won't show in the presenter panel.
-- A Personalize project connected to that Lytics account, with server-side Lytics audiences enabled.
-- An experience whose audience is that Lytics segment, with a variant for it.
+- In Lytics, create a segment for rewards members, matching the event the app sends when a user joins (`EXPO_PUBLIC_LYTICS_JOIN_EVENT`).
+- In Personalize, connect the Lytics account, then create an experience on the home page whose audience is that segment, with a variant for members.
 
 ## Getting Started
 
 First, add the environment variables by creating a `.env` file. You can copy the `.env.example` file to get a list of the expected environment variables.
 
-```bash
-$ cp .env.example .env
-```
+`EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID`: The Personalize project UID.
+`EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID`: The Short UID of the home page experience.
+`EXPO_PUBLIC_LYTICS_ACCOUNT_ID`: The Lytics account ID.
+`EXPO_PUBLIC_LYTICS_JOIN_EVENT`: The event sent when a user joins Nimbus Rewards, as a JSON object, for example `{"event":"rewards_join","rewards_member":"true"}`. The app adds the user's email.
+`EXPO_PUBLIC_LYTICS_LEAVE_EVENT` (optional): The event sent when a user leaves Nimbus Rewards. Leave it empty to hide the option.
 
-| Variable | Required | What it is |
-|---|---|---|
-| `EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID` | Yes | The Personalize project UID |
-| `EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EDGE_API_URL` | No | The Personalize Edge API for your region. Default `https://personalize-edge.contentstack.com` |
-| `EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID` | Yes | Short UID of the experience that targets the Lytics segment |
-| `EXPO_PUBLIC_LYTICS_ACCOUNT_ID` | Yes | The Lytics account ID |
-| `EXPO_PUBLIC_LYTICS_API_URL` | No | The Lytics API host. Default `https://api.lytics.io` |
-| `EXPO_PUBLIC_LYTICS_COLLECT_STREAM` | No | The stream events are sent to. Default `default` |
-| `EXPO_PUBLIC_LYTICS_ID_FIELD` | No | The identity field. Default `email` |
-| `EXPO_PUBLIC_LYTICS_SEGMENT` | No | The segment's slug, shown as "In segment" in the presenter panel |
-| `EXPO_PUBLIC_LYTICS_JOIN_EVENT` | Yes | A JSON object: the event fields that put a user into the segment. The identity field is added for you |
-| `EXPO_PUBLIC_LYTICS_LEAVE_EVENT` | No | A JSON object: the event fields that take a user out of the segment. Leave it empty to hide **Leave audience** |
-| `EXPO_PUBLIC_POLL_INTERVAL_MS` / `EXPO_PUBLIC_POLL_TIMEOUT_MS` | No | How often to poll after an event, and for how long. Defaults `1500` and `60000` |
+If you're not working with the AWS NA production environment, you can set the following environment variables:
 
-Expo builds every `EXPO_PUBLIC_*` value into the app, so never put a secret in `.env`. The demo needs no API keys or tokens. `.env` is gitignored.
+`EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EDGE_API_URL`: The URL of the target Personalize edge environment. For example, `https://eu-personalize-edge.contentstack.com`.
+`EXPO_PUBLIC_LYTICS_API_URL`: The Lytics API host, if it isn't `https://api.lytics.io`.
+
+Expo builds every `EXPO_PUBLIC_*` value into the app, so never put a secret in `.env`. The app needs no API keys or tokens.
 
 Then, install the dependencies:
 
@@ -68,45 +49,24 @@ $ npm install
 $ npm run web
 ```
 
-Open [http://localhost:8081](http://localhost:8081). Use a clean browser profile (a private window works): a `cs-lytics-audiences` cookie from a Lytics JS Tag site makes the SDK send `X-Live-Attributes`, which takes priority over the server-side lookup. The presenter panel warns you if it finds that cookie.
+Open [http://localhost:8081](http://localhost:8081) with your browser to see the result.
 
 ### Run on a phone
 
-Install **Expo Go** from the App Store or Google Play, then:
+Install **Expo Go** from the App Store or Google Play, then run:
 
 ```bash
 $ npm start
 ```
 
-Scan the QR code with the camera (iOS) or with Expo Go (Android). The phone needs to reach your computer on the same network. If it can't, use `npx expo start --tunnel`.
+Scan the QR code with the camera (iOS) or with Expo Go (Android). The phone needs to be on the same network as your computer. If it isn't, use `npx expo start --tunnel`.
 
-After you change `.env`, restart Expo with `npx expo start --clear` so the new values are built in.
+After you change `.env`, restart with `npx expo start --clear`.
 
-## Running the demo
+## Starting over
 
-1. **Sign in.** A new demo identity is filled in, so Lytics has never seen the user. The home screen shows the default content.
-2. **Join audience.** The app sends the join event and polls. When the edge sees the segment membership, the targeted content appears, and the panel shows the time it took.
-3. **Leave audience** (if configured) brings the default content back.
-4. **Reset user** forgets the user (stored IDs and cookies) and returns to sign-in with a new identity.
+**Sign out** clears the stored user on the device. To see the default content again, sign in with an email Lytics hasn't seen, or leave Nimbus Rewards.
 
-## Resetting demo state
+# Personalize the content
 
-- **Reset user** in the presenter panel starts again as a new user. Use it before each run.
-- To clear everything on web, clear the site data for `localhost:8081`. On a phone, close and reopen the project in Expo Go, then press **Reset user**.
-- Old demo users stay in Lytics. They don't affect a new run, because each run uses a new identity.
-
-## Troubleshooting
-
-| What you see | Likely cause |
-|---|---|
-| "The demo is not configured" | `.env` is missing a required value, or a JSON value is invalid. The screen lists which |
-| "Lytics dropped the event: Blocked User Agent" | Lytics filters events from some clients, such as headless browsers. Run the demo in a normal browser or Expo Go |
-| The timer says "no change after 60.0 s" | The join event doesn't match the segment's rule, the segment isn't the experience's audience, or the event was dropped. On web, Lytics hides why it dropped an event, so check the user in Lytics |
-| Lytics membership shows "no API-accessible segments" after joining | The segment isn't marked as API accessible in Lytics |
-
-## Scripts
-
-```bash
-$ npm test          # unit tests
-$ npm run typecheck # TypeScript
-```
+Once the above is set up, sign in, join Nimbus Rewards from the home page, and watch the home page switch to the members' offer. Create more experiences in your Personalize project to personalize further.

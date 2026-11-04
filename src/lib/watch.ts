@@ -60,7 +60,3 @@ export async function watchForVariantChange<T>(options: WatchOptions<T>): Promis
     await sleep(options.intervalMs);
   }
 }
-
-export function formatSeconds(ms: number): string {
-  return `${(ms / 1000).toFixed(1)} s`;
-}

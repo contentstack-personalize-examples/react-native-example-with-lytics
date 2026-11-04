@@ -4,27 +4,19 @@ import { contentFor } from '../lib/content';
 import { colors } from '../theme';
 
 type Props = {
-  lyticsId: string;
   variant: string | null;
   loading: boolean;
-  onRefresh: () => void;
+  updating: boolean;
+  error: string | null;
+  isRewardsMember: boolean;
+  onOpenRewards: () => void;
 };
 
-export function HomeScreen({ lyticsId, variant, loading, onRefresh }: Props) {
+export function HomeScreen({ variant, loading, updating, error, isRewardsMember, onOpenRewards }: Props) {
   const content = contentFor(variant);
   return (
     <View style={styles.wrap}>
-      <View style={styles.header}>
-        <Text style={styles.logo}>☁ Nimbus Air</Text>
-        <Text style={styles.user} numberOfLines={1}>
-          {lyticsId}
-        </Text>
-      </View>
-
-      <View
-        style={[styles.hero, { backgroundColor: content.accent }]}
-        accessibilityLabel={variant === null ? 'Default content' : 'Audience-targeted content'}
-      >
+      <View style={[styles.hero, { backgroundColor: content.accent }]}>
         {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
@@ -39,13 +31,27 @@ export function HomeScreen({ lyticsId, variant, loading, onRefresh }: Props) {
         )}
       </View>
 
+      {updating && (
+        <View style={styles.updating}>
+          <ActivityIndicator size="small" color={colors.skyLight} />
+          <Text style={styles.updatingText}>Updating your offers…</Text>
+        </View>
+      )}
+      {error && <Text style={styles.error}>{error}</Text>}
+
       <View style={styles.row}>
         <Card title="Upcoming trip" body="SFO → JFK · Fri 08:15" />
         <Card title="Miles" body="12,480" />
       </View>
 
-      <Pressable onPress={onRefresh} accessibilityRole="button" style={styles.refresh}>
-        <Text style={styles.refreshText}>Reload content</Text>
+      <Pressable onPress={onOpenRewards} accessibilityRole="button" style={styles.rewards}>
+        <Text style={styles.rewardsTitle}>Nimbus Rewards</Text>
+        <Text style={styles.rewardsBody}>
+          {isRewardsMember
+            ? 'You are a member. See your benefits.'
+            : 'Join free for lounge access, priority boarding and more.'}
+        </Text>
+        <Text style={styles.rewardsLink}>{isRewardsMember ? 'View membership →' : 'Join now →'}</Text>
       </Pressable>
     </View>
   );
@@ -62,9 +68,6 @@ function Card({ title, body }: { title: string; body: string }) {
 
 const styles = StyleSheet.create({
   wrap: { gap: 12, width: '100%' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
-  logo: { fontSize: 20, fontWeight: '700', color: colors.sky, flexShrink: 0 },
-  user: { fontSize: 12, color: colors.muted, flex: 1, textAlign: 'right' },
   hero: { borderRadius: 16, padding: 24, minHeight: 200, justifyContent: 'center', gap: 8 },
   badge: {
     alignSelf: 'flex-start',
@@ -88,6 +91,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   ctaText: { color: colors.ink, fontWeight: '600' },
+  updating: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'center' },
+  updatingText: { color: colors.muted, fontSize: 13 },
+  error: { color: colors.bad, fontSize: 13, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 12 },
   card: {
     flex: 1,
@@ -99,6 +105,15 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 12, color: colors.muted },
   cardBody: { fontSize: 16, fontWeight: '600', color: colors.ink, marginTop: 4 },
-  refresh: { alignSelf: 'center', padding: 8 },
-  refreshText: { color: colors.skyLight, fontWeight: '600' },
+  rewards: {
+    backgroundColor: colors.card,
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: 4,
+  },
+  rewardsTitle: { fontSize: 16, fontWeight: '700', color: colors.sky },
+  rewardsBody: { fontSize: 14, color: colors.ink },
+  rewardsLink: { fontSize: 14, fontWeight: '600', color: colors.skyLight, marginTop: 4 },
 });

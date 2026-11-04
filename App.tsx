@@ -1,49 +1,74 @@
 import { StatusBar } from 'expo-status-bar';
-import { useMemo } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { PresenterPanel } from './src/components/PresenterPanel';
 import { parseConfig, readEnv, type DemoConfig } from './src/lib/config';
 import { HomeScreen } from './src/screens/HomeScreen';
+import { RewardsScreen } from './src/screens/RewardsScreen';
 import { SignInScreen } from './src/screens/SignInScreen';
 import { colors } from './src/theme';
-import { useDemo } from './src/useDemo';
+import { useNimbus } from './src/useNimbus';
 
 export default function App() {
   const result = useMemo(() => parseConfig(readEnv()), []);
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      {result.ok ? <Demo config={result.config} /> : <ConfigErrors errors={result.errors} />}
+      {result.ok ? <NimbusApp config={result.config} /> : <ConfigErrors errors={result.errors} />}
     </View>
   );
 }
 
-function Demo({ config }: { config: DemoConfig }) {
-  const { state, signIn, refresh, join, leave, reset } = useDemo(config);
-  const { width } = useWindowDimensions();
-  const wide = width >= 900;
+function NimbusApp({ config }: { config: DemoConfig }) {
+  const { state, signIn, signOut, reload, joinRewards, leaveRewards } = useNimbus(config);
+  const [screen, setScreen] = useState<'home' | 'rewards'>('home');
 
   if (!state.ready) {
     return <ActivityIndicator style={{ marginTop: 80 }} color="#fff" />;
   }
 
+  if (!state.user) {
+    return (
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <SignInScreen onSignIn={signIn} />
+      </ScrollView>
+    );
+  }
+
+  const signOutAndGoHome = async () => {
+    setScreen('home');
+    await signOut();
+  };
+
   return (
-    <ScrollView contentContainerStyle={[styles.scroll, wide && styles.scrollWide]}>
-      <View style={[styles.main, wide && { flex: 3 }]}>
-        {state.user ? (
+    <ScrollView
+      contentContainerStyle={styles.scroll}
+      refreshControl={<RefreshControl refreshing={false} onRefresh={reload} tintColor="#fff" />}
+    >
+      <View style={styles.page}>
+        <View style={styles.header}>
+          <Text style={styles.logo}>☁ Nimbus Air</Text>
+          <Pressable onPress={signOutAndGoHome} accessibilityRole="button">
+            <Text style={styles.signOut}>Sign out</Text>
+          </Pressable>
+        </View>
+        {screen === 'home' ? (
           <HomeScreen
-            lyticsId={state.user.lyticsId}
             variant={state.variant}
-            loading={state.loadingVariant}
-            onRefresh={refresh}
+            loading={state.loading}
+            updating={state.updating}
+            error={state.error}
+            isRewardsMember={state.user.isRewardsMember}
+            onOpenRewards={() => setScreen('rewards')}
           />
         ) : (
-          <SignInScreen idField={config.lyticsIdField} onSignIn={signIn} />
+          <RewardsScreen
+            isMember={state.user.isRewardsMember}
+            onJoin={joinRewards}
+            onLeave={leaveRewards}
+            onBack={() => setScreen('home')}
+          />
         )}
-      </View>
-      <View style={[styles.side, wide && { flex: 2 }]}>
-        <PresenterPanel config={config} state={state} onJoin={join} onLeave={leave} onReset={reset} />
       </View>
     </ScrollView>
   );
@@ -53,7 +78,7 @@ function ConfigErrors({ errors }: { errors: string[] }) {
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
       <View style={styles.errorCard}>
-        <Text style={styles.errorTitle}>The demo is not configured</Text>
+        <Text style={styles.errorTitle}>The app is not configured</Text>
         <Text style={styles.errorBody}>
           Copy .env.example to .env, fill it in, then restart Expo. Missing or invalid:
         </Text>
@@ -69,10 +94,11 @@ function ConfigErrors({ errors }: { errors: string[] }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.sky },
-  scroll: { padding: 16, paddingTop: 56, gap: 16, maxWidth: 1200, width: '100%', alignSelf: 'center' },
-  scrollWide: { flexDirection: 'row', alignItems: 'flex-start' },
-  main: { backgroundColor: colors.cloud, borderRadius: 20, padding: 16 },
-  side: {},
+  scroll: { padding: 16, paddingTop: 56, maxWidth: 720, width: '100%', alignSelf: 'center' },
+  page: { backgroundColor: colors.cloud, borderRadius: 20, padding: 16, gap: 12 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  logo: { fontSize: 20, fontWeight: '700', color: colors.sky },
+  signOut: { color: colors.skyLight, fontWeight: '600' },
   errorCard: { backgroundColor: colors.card, borderRadius: 16, padding: 20, gap: 8 },
   errorTitle: { fontSize: 20, fontWeight: '700', color: colors.bad },
   errorBody: { color: colors.ink },

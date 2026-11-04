@@ -1,5 +1,5 @@
 /**
- * Demo configuration. Every value comes from `.env` (see `.env.example`).
+ * App configuration. Every value comes from `.env` (see `.env.example`).
  *
  * Expo inlines `EXPO_PUBLIC_*` variables at build time, and only when they are read with
  * static dot access (`process.env.EXPO_PUBLIC_X`), so each one is listed explicitly here.
@@ -14,7 +14,6 @@ export type DemoConfig = {
   lyticsApiUrl: string;
   lyticsCollectStream: string;
   lyticsIdField: string;
-  lyticsSegment: string;
   joinEvent: Record<string, unknown>;
   leaveEvent: Record<string, unknown> | null;
   pollIntervalMs: number;
@@ -35,7 +34,6 @@ export function readEnv(): RawEnv {
     EXPO_PUBLIC_LYTICS_API_URL: process.env.EXPO_PUBLIC_LYTICS_API_URL,
     EXPO_PUBLIC_LYTICS_COLLECT_STREAM: process.env.EXPO_PUBLIC_LYTICS_COLLECT_STREAM,
     EXPO_PUBLIC_LYTICS_ID_FIELD: process.env.EXPO_PUBLIC_LYTICS_ID_FIELD,
-    EXPO_PUBLIC_LYTICS_SEGMENT: process.env.EXPO_PUBLIC_LYTICS_SEGMENT,
     EXPO_PUBLIC_LYTICS_JOIN_EVENT: process.env.EXPO_PUBLIC_LYTICS_JOIN_EVENT,
     EXPO_PUBLIC_LYTICS_LEAVE_EVENT: process.env.EXPO_PUBLIC_LYTICS_LEAVE_EVENT,
     EXPO_PUBLIC_POLL_INTERVAL_MS: process.env.EXPO_PUBLIC_POLL_INTERVAL_MS,
@@ -119,7 +117,6 @@ export function parseConfig(env: RawEnv): ConfigResult {
       lyticsApiUrl: trimSlash(env.EXPO_PUBLIC_LYTICS_API_URL?.trim() || 'https://api.lytics.io'),
       lyticsCollectStream: env.EXPO_PUBLIC_LYTICS_COLLECT_STREAM?.trim() || 'default',
       lyticsIdField: env.EXPO_PUBLIC_LYTICS_ID_FIELD?.trim() || 'email',
-      lyticsSegment: env.EXPO_PUBLIC_LYTICS_SEGMENT?.trim() || '',
       joinEvent,
       leaveEvent,
       pollIntervalMs,

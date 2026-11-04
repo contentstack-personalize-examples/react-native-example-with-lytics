@@ -20,7 +20,6 @@ describe('parseConfig', () => {
         lyticsApiUrl: 'https://api.lytics.io',
         lyticsCollectStream: 'default',
         lyticsIdField: 'email',
-        lyticsSegment: '',
         joinEvent: { demo_join: 'true' },
         leaveEvent: null,
         pollIntervalMs: 1500,

@@ -24,7 +24,7 @@ export const defaultContent: HeroContent = {
 export const targetedContent: HeroContent = {
   badge: 'Just for you',
   title: 'Your lounge pass is ready',
-  body: 'As a Nimbus frequent flyer, your next trip includes lounge access and priority boarding.',
+  body: 'As a Nimbus Rewards member, your next trip includes lounge access and priority boarding.',
   cta: 'Claim your perks',
   accent: '#b5651d',
 };

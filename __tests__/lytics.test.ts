@@ -2,9 +2,6 @@ import {
   collectUrl,
   encodeEventForm,
   eventBody,
-  getMembership,
-  parseMembership,
-  profileUrl,
   sendLyticsEvent,
 } from '../src/lib/lytics';
 
@@ -28,11 +25,6 @@ describe('Lytics URLs', () => {
     expect(collectUrl(config)).toBe('https://staging.lytics.io/c/acct/default');
   });
 
-  it('builds the profile URL with the ID encoded', () => {
-    expect(profileUrl(config, 'a+b@x.example')).toBe(
-      'https://staging.lytics.io/api/me/acct/email/a%2Bb%40x.example?segments=true',
-    );
-  });
 });
 
 describe('eventBody', () => {
@@ -77,35 +69,5 @@ describe('sendLyticsEvent', () => {
     await expect(sendLyticsEvent(config, 'x', {}, fetchMock)).rejects.toThrow(
       'Lytics collect returned HTTP 400',
     );
-  });
-});
-
-describe('parseMembership', () => {
-  it('reports an unknown profile', () => {
-    expect(parseMembership({ data: { segments: ['not_found', 'all'] } })).toEqual({
-      found: false,
-      segments: [],
-    });
-  });
-
-  it('lists segments without the built-in ones', () => {
-    expect(parseMembership({ data: { segments: ['all', 'test', 'known_users'] } })).toEqual({
-      found: true,
-      segments: ['test', 'known_users'],
-    });
-  });
-
-  it('tolerates an unexpected body', () => {
-    expect(parseMembership(null)).toEqual({ found: true, segments: [] });
-  });
-});
-
-describe('getMembership', () => {
-  it('fetches and parses the profile', async () => {
-    const fetchMock = jest.fn().mockResolvedValue(response(200, { data: { segments: ['all', 'test'] } }));
-    await expect(getMembership(config, 'me@x.example', fetchMock)).resolves.toEqual({
-      found: true,
-      segments: ['test'],
-    });
   });
 });

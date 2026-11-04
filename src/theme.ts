@@ -6,10 +6,5 @@ export const colors = {
   ink: '#1b1f29',
   muted: '#5c6475',
   border: '#dfe3ea',
-  good: '#2e7d4f',
-  warn: '#b26a00',
   bad: '#b3261e',
-  panel: '#101826',
-  panelInk: '#e6ebf2',
-  panelMuted: '#93a0b5',
 };

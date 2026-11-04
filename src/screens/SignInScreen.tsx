@@ -1,23 +1,22 @@
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { newDemoLyticsId } from '../lib/storage';
 import { colors } from '../theme';
 
 type Props = {
-  idField: string;
-  onSignIn: (lyticsId: string) => Promise<void>;
+  onSignIn: (email: string) => Promise<void>;
 };
 
-export function SignInScreen({ idField, onSignIn }: Props) {
-  const [lyticsId, setLyticsId] = useState(() => newDemoLyticsId());
+export function SignInScreen({ onSignIn }: Props) {
+  const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
+  const valid = /\S+@\S+\.\S+/.test(email.trim());
 
   const submit = async () => {
-    if (!lyticsId.trim() || busy) return;
+    if (!valid || busy) return;
     setBusy(true);
     try {
-      await onSignIn(lyticsId);
+      await onSignIn(email);
     } finally {
       setBusy(false);
     }
@@ -27,23 +26,23 @@ export function SignInScreen({ idField, onSignIn }: Props) {
     <View style={styles.wrap}>
       <Text style={styles.logo}>☁ Nimbus Air</Text>
       <Text style={styles.title}>Sign in</Text>
-      <Text style={styles.label}>Your {idField}</Text>
+      <Text style={styles.label}>Email</Text>
       <TextInput
-        value={lyticsId}
-        onChangeText={setLyticsId}
+        value={email}
+        onChangeText={setEmail}
+        placeholder="you@example.com"
         autoCapitalize="none"
         autoCorrect={false}
-        keyboardType={idField === 'email' ? 'email-address' : 'default'}
+        autoComplete="email"
+        keyboardType="email-address"
         style={styles.input}
-        accessibilityLabel={`Lytics ${idField}`}
+        accessibilityLabel="Email"
         onSubmitEditing={submit}
       />
-      <Text style={styles.hint}>
-        A new demo identity is filled in, so each run starts as a user Lytics has never seen.
-      </Text>
       <Pressable
         onPress={submit}
-        style={({ pressed }) => [styles.button, pressed && { opacity: 0.85 }]}
+        disabled={!valid}
+        style={({ pressed }) => [styles.button, !valid && { opacity: 0.5 }, pressed && { opacity: 0.85 }]}
         accessibilityRole="button"
       >
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign in</Text>}
@@ -74,7 +73,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.ink,
   },
-  hint: { fontSize: 12, color: colors.muted },
   button: {
     marginTop: 12,
     backgroundColor: colors.sky,
