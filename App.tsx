@@ -56,7 +56,6 @@ function MainApp({ config }: { config: AppConfig }) {
           <HomeScreen
             variant={state.variant}
             loading={state.loading}
-            updating={state.updating}
             error={state.error}
             isRewardsMember={state.user.isRewardsMember}
             onOpenRewards={() => setScreen('rewards')}
@@ -66,7 +65,10 @@ function MainApp({ config }: { config: AppConfig }) {
             isMember={state.user.isRewardsMember}
             onJoin={joinRewards}
             onLeave={leaveRewards}
-            onBack={() => setScreen('home')}
+            onBack={() => {
+              setScreen('home');
+              reload();
+            }}
           />
         )}
       </View>

@@ -16,8 +16,6 @@ export type AppConfig = {
   lyticsIdField: string;
   joinEvent: Record<string, unknown>;
   leaveEvent: Record<string, unknown> | null;
-  pollIntervalMs: number;
-  pollTimeoutMs: number;
 };
 
 export type RawEnv = Record<string, string | undefined>;
@@ -36,8 +34,6 @@ export function readEnv(): RawEnv {
     EXPO_PUBLIC_LYTICS_ID_FIELD: process.env.EXPO_PUBLIC_LYTICS_ID_FIELD,
     EXPO_PUBLIC_LYTICS_JOIN_EVENT: process.env.EXPO_PUBLIC_LYTICS_JOIN_EVENT,
     EXPO_PUBLIC_LYTICS_LEAVE_EVENT: process.env.EXPO_PUBLIC_LYTICS_LEAVE_EVENT,
-    EXPO_PUBLIC_POLL_INTERVAL_MS: process.env.EXPO_PUBLIC_POLL_INTERVAL_MS,
-    EXPO_PUBLIC_POLL_TIMEOUT_MS: process.env.EXPO_PUBLIC_POLL_TIMEOUT_MS,
   };
 }
 
@@ -64,16 +60,6 @@ function parseEventJson(name: string, value: string, errors: string[]) {
   }
 }
 
-function parsePositiveInt(name: string, value: string | undefined, fallback: number, errors: string[]) {
-  if (!value) return fallback;
-  const n = Number(value);
-  if (!Number.isInteger(n) || n <= 0) {
-    errors.push(`${name} must be a positive whole number of milliseconds`);
-    return fallback;
-  }
-  return n;
-}
-
 const trimSlash = (url: string) => url.replace(/\/+$/, '');
 
 export function parseConfig(env: RawEnv): ConfigResult {
@@ -88,19 +74,6 @@ export function parseConfig(env: RawEnv): ConfigResult {
   const leaveEvent = env.EXPO_PUBLIC_LYTICS_LEAVE_EVENT?.trim()
     ? parseEventJson('EXPO_PUBLIC_LYTICS_LEAVE_EVENT', env.EXPO_PUBLIC_LYTICS_LEAVE_EVENT, errors)
     : null;
-
-  const pollIntervalMs = parsePositiveInt(
-    'EXPO_PUBLIC_POLL_INTERVAL_MS',
-    env.EXPO_PUBLIC_POLL_INTERVAL_MS,
-    1500,
-    errors,
-  );
-  const pollTimeoutMs = parsePositiveInt(
-    'EXPO_PUBLIC_POLL_TIMEOUT_MS',
-    env.EXPO_PUBLIC_POLL_TIMEOUT_MS,
-    60000,
-    errors,
-  );
 
   if (errors.length > 0 || !joinEvent) return { ok: false, errors };
 
@@ -119,8 +92,6 @@ export function parseConfig(env: RawEnv): ConfigResult {
       lyticsIdField: env.EXPO_PUBLIC_LYTICS_ID_FIELD?.trim() || 'email',
       joinEvent,
       leaveEvent,
-      pollIntervalMs,
-      pollTimeoutMs,
     },
   };
 }

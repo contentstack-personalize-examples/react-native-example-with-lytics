@@ -6,13 +6,12 @@ import { colors } from '../theme';
 type Props = {
   variant: string | null;
   loading: boolean;
-  updating: boolean;
   error: string | null;
   isRewardsMember: boolean;
   onOpenRewards: () => void;
 };
 
-export function HomeScreen({ variant, loading, updating, error, isRewardsMember, onOpenRewards }: Props) {
+export function HomeScreen({ variant, loading, error, isRewardsMember, onOpenRewards }: Props) {
   const content = contentFor(variant);
   return (
     <View style={styles.wrap}>
@@ -31,12 +30,6 @@ export function HomeScreen({ variant, loading, updating, error, isRewardsMember,
         )}
       </View>
 
-      {updating && (
-        <View style={styles.updating}>
-          <ActivityIndicator size="small" color={colors.skyLight} />
-          <Text style={styles.updatingText}>Updating your offers…</Text>
-        </View>
-      )}
       {error && <Text style={styles.error}>{error}</Text>}
 
       <View style={styles.row}>
@@ -91,8 +84,6 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   ctaText: { color: colors.ink, fontWeight: '600' },
-  updating: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'center' },
-  updatingText: { color: colors.muted, fontSize: 13 },
   error: { color: colors.bad, fontSize: 13, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 12 },
   card: {

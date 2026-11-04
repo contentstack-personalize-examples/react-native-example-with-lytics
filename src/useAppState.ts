@@ -4,7 +4,6 @@ import type { AppConfig } from './lib/config';
 import { sendLyticsEvent } from './lib/lytics';
 import { clearBrowserState, fetchVariant } from './lib/personalize';
 import { clearUser, loadUser, saveUser, type StoredUser } from './lib/storage';
-import { watchForVariantChange } from './lib/watch';
 
 export type AppState = {
   ready: boolean;
@@ -12,8 +11,6 @@ export type AppState = {
   /** The active variant of the home page experience; `null` means the default content. */
   variant: string | null;
   loading: boolean;
-  /** True while the app waits for new content after the user joins or leaves Rewards. */
-  updating: boolean;
   error: string | null;
 };
 
@@ -22,15 +19,12 @@ const initialState: AppState = {
   user: null,
   variant: null,
   loading: false,
-  updating: false,
   error: null,
 };
 
 export function useAppState(config: AppConfig) {
   const [state, setState] = useState<AppState>(initialState);
-  const session = useRef(0); // bumped on sign-out, so a running content check stops
   const userRef = useRef<StoredUser | null>(null);
-  const variantRef = useRef<string | null>(null);
 
   const patch = useCallback((p: Partial<AppState>) => setState((s) => ({ ...s, ...p })), []);
 
@@ -51,7 +45,6 @@ export function useAppState(config: AppConfig) {
     if (result.userUid !== user.userUid) {
       await setUser({ ...user, userUid: result.userUid });
     }
-    variantRef.current = result.variant;
     return result;
   }, [config, setUser]);
 
@@ -85,41 +78,22 @@ export function useAppState(config: AppConfig) {
   );
 
   /**
-   * Joins or leaves FlyStride Rewards: tells Lytics, then checks Personalize until the home page
-   * content changes. Personalize reads the new Lytics audience server-side within seconds.
+   * Joins or leaves FlyStride Rewards by sending the event to Lytics. Lytics updates the user's
+   * segments, and Personalize serves the matching content the next time the app loads it.
    */
   const setRewardsMember = useCallback(
     async (member: boolean) => {
       const user = userRef.current;
       const payload = member ? config.joinEvent : config.leaveEvent;
       if (!user || !payload) return;
-      const mySession = session.current;
-
       await sendLyticsEvent(config, user.lyticsId, payload);
       await setUser({ ...user, isRewardsMember: member });
-
-      // Runs in the background: the user goes back to the home page and sees it update.
-      patch({ updating: true });
-      watchForVariantChange({
-        poll: requestVariant,
-        variantOf: (r) => r.variant,
-        from: variantRef.current,
-        startedAt: Date.now(),
-        intervalMs: config.pollIntervalMs,
-        timeoutMs: config.pollTimeoutMs,
-        isCancelled: () => session.current !== mySession,
-        onPoll: (r) => patch({ variant: r.variant }),
-      }).then((outcome) => {
-        if (outcome.status !== 'cancelled') patch({ updating: false });
-      });
     },
-    [config, patch, requestVariant, setUser],
+    [config, setUser],
   );
 
   const signOut = useCallback(async () => {
-    session.current += 1;
     userRef.current = null;
-    variantRef.current = null;
     await clearUser();
     clearBrowserState();
     setState({ ...initialState, ready: true });

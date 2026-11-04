@@ -22,8 +22,6 @@ describe('parseConfig', () => {
         lyticsIdField: 'email',
         joinEvent: { rewards_member: 'true' },
         leaveEvent: null,
-        pollIntervalMs: 1500,
-        pollTimeoutMs: 60000,
       },
     });
   });
@@ -59,10 +57,4 @@ describe('parseConfig', () => {
     expect(parseConfig({ ...base, EXPO_PUBLIC_LYTICS_JOIN_EVENT: '[1]' }).ok).toBe(false);
   });
 
-  it('rejects a poll interval that is not a positive whole number', () => {
-    expect(parseConfig({ ...base, EXPO_PUBLIC_POLL_INTERVAL_MS: '-5' })).toEqual({
-      ok: false,
-      errors: ['EXPO_PUBLIC_POLL_INTERVAL_MS must be a positive whole number of milliseconds'],
-    });
-  });
 });
