@@ -10,14 +10,14 @@ type LyticsConfig = Pick<
   'lyticsApiUrl' | 'lyticsAccountId' | 'lyticsCollectStream' | 'lyticsIdField'
 >;
 
-export function collectUrl(config: LyticsConfig): string {
+function collectUrl(config: LyticsConfig): string {
   return `${config.lyticsApiUrl}/c/${encodeURIComponent(config.lyticsAccountId)}/${encodeURIComponent(
     config.lyticsCollectStream,
   )}`;
 }
 
 /** The event fields: the configured payload, plus the user's identity field (which always wins). */
-export function eventBody(
+function eventBody(
   config: LyticsConfig,
   lyticsId: string,
   payload: Record<string, unknown>,
@@ -31,7 +31,7 @@ export function eventBody(
  * browser blocks it. A form POST is a CORS "simple request" with no preflight.
  * Non-string values are sent as JSON text.
  */
-export function encodeEventForm(fields: Record<string, unknown>): string {
+function encodeEventForm(fields: Record<string, unknown>): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(fields)) {
     if (value === undefined || value === null) continue;

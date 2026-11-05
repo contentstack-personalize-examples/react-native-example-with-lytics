@@ -15,7 +15,7 @@ export type OfferContent = {
   icon: 'star-outline' | 'cafe-outline';
 };
 
-export const defaultContent: OfferContent = {
+const defaultContent: OfferContent = {
   eyebrow: 'FlyStride Rewards',
   title: 'Earn miles on every trip',
   body: 'Join free for priority boarding, lounge discounts and bonus miles.',
@@ -24,7 +24,7 @@ export const defaultContent: OfferContent = {
   icon: 'star-outline',
 };
 
-export const targetedContent: OfferContent = {
+const targetedContent: OfferContent = {
   eyebrow: 'Just for you',
   title: 'Your lounge pass is ready',
   body: 'As a FlyStride Rewards member, your trip to New York City includes lounge access at ORD.',
