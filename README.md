@@ -39,31 +39,65 @@ If you're not working with the AWS NA production environment, you can set the fo
 
 Expo builds every `EXPO_PUBLIC_*` value into the app, so never put a secret in `.env`. The app needs no API keys or tokens.
 
-Then, install the dependencies:
+Then, install the dependencies (you need a current Node.js LTS release):
 
 ```bash
 $ npm install
 ```
 
+You can run the app in a browser, on a phone, or both at once. Both use the same code and the same `.env`.
+
 ### Run in the browser
 
-```bash
-$ npm run web
-```
+1. Start the app:
 
-Open [http://localhost:8081](http://localhost:8081) with your browser to see the result.
+   ```bash
+   $ npm run web
+   ```
+
+2. Open [http://localhost:8081](http://localhost:8081) in your browser.
+3. Optional: to see it as a phone, open your browser's developer tools and turn on device emulation (in Chrome, press `Cmd+Shift+M` on macOS or `Ctrl+Shift+M` on Windows and Linux) and pick a phone.
+4. To see what the app sends, open the **Network** tab and filter on `manifest|lytics`:
+   - the `manifest` request carries only the user's identity, in the `X-Lytics-Id-Field` and `X-Lytics-Id-Value` headers, and its response holds the active variant of each experience.
+   - the `lytics.io/c/...` request is the event sent when the user joins or leaves FlyStride Rewards.
+
+To reach the browser version from a phone on the same network, open `http://<your computer's IP address>:8081`.
 
 ### Run on a phone
 
-Install **Expo Go** from the App Store or Google Play, then run:
+The app runs on a phone through **Expo Go**, with no native build.
+
+1. Install **Expo Go** from the App Store or Google Play. Use the latest version: Expo Go only opens apps built for an Expo SDK version it supports.
+2. Connect the phone to the same Wi-Fi network as your computer.
+3. Start the app:
+
+   ```bash
+   $ npm start
+   ```
+
+4. Open the app on the phone:
+   - **iOS:** scan the QR code in the terminal with the Camera app, and open the link in Expo Go.
+   - **Android:** open Expo Go, tap **Scan QR code**, and scan the QR code in the terminal.
+   - Or, in Expo Go, tap **Enter URL manually** and enter the `exp://` address shown in the terminal (for example `exp://192.168.1.2:8081`).
+
+   The first load takes a few seconds while the app is bundled.
+5. To reload the app, shake the phone and tap **Reload**.
+
+If the phone can't reach your computer (for example on an office or guest network), start the app with a tunnel instead. It works across networks:
 
 ```bash
-$ npm start
+$ npx expo start --tunnel
 ```
 
-Scan the QR code with the camera (iOS) or with Expo Go (Android). The phone needs to be on the same network as your computer. If it isn't, use `npx expo start --tunnel`.
+### Troubleshooting
 
-After you change `.env`, restart with `npx expo start --clear`.
+| Problem | What to do |
+|---|---|
+| The phone can't connect, or keeps loading | Use `npx expo start --tunnel`, and check that your firewall allows Node.js. |
+| Expo Go says the SDK version is incompatible | Update Expo Go. |
+| You changed `.env` but nothing changed | Expo builds the values into the app when it starts. Stop it, then run `npx expo start --clear`. |
+| Joining shows an error that Lytics dropped the event | Lytics rejected the request, for example because of a blocked user agent. Check the error message, and try a normal browser or a phone. |
+| The offer doesn't change after you join | Pull down on the Home tab again after a couple of seconds (see [Personalize the content](#personalize-the-content)). If it still doesn't change, check that the join event matches the Lytics segment. |
 
 ## Starting over
 
@@ -71,4 +105,8 @@ After you change `.env`, restart with `npx expo start --clear`.
 
 # Personalize the content
 
-Once the above is set up, sign in and join FlyStride Rewards from the Account tab (or the offer card on the home page). The home page shows the members' offer once Lytics has added the user to the segment, which takes a few seconds. Opening the Home tab, or pulling down on it, reloads the offer. Create more experiences in your Personalize project to personalize further.
+Once the above is set up, sign in and join FlyStride Rewards from the Account tab (or the offer card on the home page). Opening the Home tab, or pulling down on it, reloads the offer.
+
+Personalize answers each request with the Lytics audiences it already has for the user, then refreshes them from Lytics in the background. So the first request after the user joins still returns the old offer, and the next one returns the members' offer. In the app, go back to the Home tab, then pull down on it again after a couple of seconds.
+
+Create more experiences in your Personalize project to personalize further.
