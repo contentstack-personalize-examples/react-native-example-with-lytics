@@ -1,0 +1,17 @@
+{
+  "blt4b635280077cdc2e": {
+    "stackHeaders": {
+      "api_key": "source_stack_api_key",
+      "branch": "main"
+    },
+    "urlPath": "/environments/production",
+    "urls": [],
+    "name": "production",
+    "_version": 1,
+    "uid": "blt4b635280077cdc2e",
+    "created_by": "blte21b42e842d20dcb",
+    "updated_by": "blte21b42e842d20dcb",
+    "created_at": "2026-11-10T07:35:14.807Z",
+    "updated_at": "2026-11-10T07:35:14.807Z"
+  }
+}

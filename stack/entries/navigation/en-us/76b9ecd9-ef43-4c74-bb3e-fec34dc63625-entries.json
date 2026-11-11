@@ -1,0 +1,26 @@
+{
+  "bltf31fb59e18fb53a1": {
+    "title": "Navigation",
+    "home_tab_label": "Home",
+    "trips_tab_label": "My trips",
+    "account_tab_label": "Account",
+    "trip_screen_title": "Trip details",
+    "account_screen_title": "My account",
+    "locale": "en-us",
+    "uid": "bltf31fb59e18fb53a1",
+    "ACL": {},
+    "_version": 3,
+    "tags": [],
+    "_in_progress": false,
+    "brand_name": "FlyStride",
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T08:21:42.308Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "title": "Home Screen",
+  "uid": "home_screen",
+  "schema": [
+    {
+      "data_type": "text",
+      "display_name": "Title",
+      "uid": "title",
+      "field_metadata": {
+        "_default": true,
+        "version": 3
+      },
+      "mandatory": true,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": true
+    },
+    {
+      "data_type": "reference",
+      "display_name": "Upcoming trip",
+      "uid": "upcoming_trip",
+      "reference_to": [
+        "trip"
+      ],
+      "field_metadata": {
+        "ref_multiple": false,
+        "ref_multiple_content_types": true,
+        "instruction": "The trip shown at the top of the home tab."
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Boarding time label",
+      "uid": "board_time_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Gate label",
+      "uid": "gate_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "group",
+      "display_name": "Offer",
+      "uid": "offer",
+      "field_metadata": {
+        "description": "",
+        "instruction": "The offer card under the upcoming trip."
+      },
+      "schema": [
+        {
+          "data_type": "text",
+          "display_name": "Eyebrow",
+          "uid": "eyebrow",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "Short label above the heading, for example FlyStride Rewards.",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Heading",
+          "uid": "heading",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Body",
+          "uid": "body",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3,
+            "multiline": true
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Call to action label",
+          "uid": "cta_label",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Call to action target",
+          "display_type": "dropdown",
+          "enum": {
+            "advanced": true,
+            "choices": [
+              {
+                "value": "account",
+                "key": "Account tab"
+              },
+              {
+                "value": "trips",
+                "key": "Trip details"
+              }
+            ]
+          },
+          "multiple": false,
+          "uid": "cta_target",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "default_key": "",
+            "instruction": "Where the card goes when it's tapped.",
+            "version": 3
+          },
+          "mandatory": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Icon",
+          "display_type": "dropdown",
+          "enum": {
+            "advanced": true,
+            "choices": [
+              {
+                "value": "star-outline",
+                "key": "Star"
+              },
+              {
+                "value": "cafe-outline",
+                "key": "Lounge"
+              },
+              {
+                "value": "airplane-outline",
+                "key": "Airplane"
+              },
+              {
+                "value": "gift-outline",
+                "key": "Gift"
+              }
+            ]
+          },
+          "multiple": false,
+          "uid": "icon",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "default_key": "",
+            "instruction": "Icon shown on the card.",
+            "version": 3
+          },
+          "mandatory": false,
+          "non_localizable": false,
+          "unique": false
+        }
+      ],
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "group",
+      "display_name": "Quick actions",
+      "uid": "quick_actions",
+      "field_metadata": {
+        "description": "",
+        "instruction": "Buttons under the trip. Each opens the trip details."
+      },
+      "schema": [
+        {
+          "data_type": "text",
+          "display_name": "Label",
+          "uid": "label",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Icon",
+          "display_type": "dropdown",
+          "uid": "icon",
+          "enum": {
+            "advanced": true,
+            "choices": [
+              {
+                "value": "star-outline",
+                "key": "Star"
+              },
+              {
+                "value": "cafe-outline",
+                "key": "Lounge"
+              },
+              {
+                "value": "airplane-outline",
+                "key": "Airplane"
+              },
+              {
+                "value": "gift-outline",
+                "key": "Gift"
+              },
+              {
+                "value": "qr-code-outline",
+                "key": "Boarding pass"
+              },
+              {
+                "value": "briefcase-outline",
+                "key": "Briefcase"
+              },
+              {
+                "value": "options-outline",
+                "key": "Options"
+              },
+              {
+                "value": "shield-checkmark-outline",
+                "key": "Shield"
+              },
+              {
+                "value": "information-circle-outline",
+                "key": "Information"
+              }
+            ]
+          },
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "default_key": "",
+            "instruction": "Icon shown in the app.",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        }
+      ],
+      "mandatory": false,
+      "multiple": true,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Section heading",
+      "uid": "section_heading",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "group",
+      "display_name": "Tiles",
+      "uid": "tiles",
+      "field_metadata": {
+        "description": "",
+        "instruction": ""
+      },
+      "schema": [
+        {
+          "data_type": "text",
+          "display_name": "Title",
+          "uid": "title",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Icon",
+          "display_type": "dropdown",
+          "uid": "icon",
+          "enum": {
+            "advanced": true,
+            "choices": [
+              {
+                "value": "star-outline",
+                "key": "Star"
+              },
+              {
+                "value": "cafe-outline",
+                "key": "Lounge"
+              },
+              {
+                "value": "airplane-outline",
+                "key": "Airplane"
+              },
+              {
+                "value": "gift-outline",
+                "key": "Gift"
+              },
+              {
+                "value": "qr-code-outline",
+                "key": "Boarding pass"
+              },
+              {
+                "value": "briefcase-outline",
+                "key": "Briefcase"
+              },
+              {
+                "value": "options-outline",
+                "key": "Options"
+              },
+              {
+                "value": "shield-checkmark-outline",
+                "key": "Shield"
+              },
+              {
+                "value": "information-circle-outline",
+                "key": "Information"
+              }
+            ]
+          },
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "default_key": "",
+            "instruction": "Icon shown in the app.",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        }
+      ],
+      "mandatory": false,
+      "multiple": true,
+      "non_localizable": false,
+      "unique": false
+    }
+  ],
+  "description": "Content of the FlyStride app's home tab. Personalize serves an entry variant of it to Lytics audiences.",
+  "options": {
+    "is_page": false,
+    "singleton": true,
+    "sub_title": [],
+    "title": "title"
+  }
+}

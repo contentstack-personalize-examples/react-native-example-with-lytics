@@ -1,0 +1,116 @@
+{
+  "title": "Navigation",
+  "uid": "navigation",
+  "schema": [
+    {
+      "data_type": "text",
+      "display_name": "Title",
+      "uid": "title",
+      "field_metadata": {
+        "_default": true,
+        "version": 3
+      },
+      "mandatory": true,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": true
+    },
+    {
+      "data_type": "text",
+      "display_name": "Brand name",
+      "uid": "brand_name",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "Wordmark in the top bar of the home tab.",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Home tab label",
+      "uid": "home_tab_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Trips tab label",
+      "uid": "trips_tab_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Account tab label",
+      "uid": "account_tab_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Trip details screen title",
+      "uid": "trip_screen_title",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Account screen title",
+      "uid": "account_screen_title",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    }
+  ],
+  "description": "Tab labels and screen titles of the FlyStride app.",
+  "options": {
+    "is_page": false,
+    "singleton": true,
+    "sub_title": [],
+    "title": "title"
+  }
+}

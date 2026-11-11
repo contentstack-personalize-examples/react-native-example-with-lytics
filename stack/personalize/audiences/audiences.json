@@ -1,0 +1,35 @@
+[
+  {
+    "uid": "3ac52093b8f0c7ce1b9023dbce0fe85b",
+    "name": "FlyStride Rewards Members",
+    "description": "Users who joined FlyStride Rewards in the react-native-example-with-lytics app.",
+    "slug": "flystride_rewards_members",
+    "source": "LYTICS"
+  },
+  {
+    "referredLyticsAudiences": [],
+    "name": "FlyStride Rewards Members (placeholder)",
+    "description": "A stack import can't create Lytics audiences, so the experience targets this audience until you swap in the Lytics audience FlyStride Rewards Members. See LYTICS_SETUP.md.",
+    "definition": {
+      "__type": "RuleCombination",
+      "combinationType": "AND",
+      "rules": [
+        {
+          "__type": "Rule",
+          "attribute": {
+            "__type": "CustomAttributeReference",
+            "ref": "6af2c8f123902eed9789f9db"
+          },
+          "attributeMatchOptions": null,
+          "attributeMatchCondition": "IS_TRUE",
+          "invertCondition": false
+        }
+      ]
+    },
+    "project": "6af2c8f16f3c587fe09debf4",
+    "referredAttributes": [
+      "6af2c8f123902eed9789f9db"
+    ],
+    "uid": "6af2c8f27b39840e1487b4d5"
+  }
+]

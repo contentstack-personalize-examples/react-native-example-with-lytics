@@ -1,0 +1,207 @@
+{
+  "title": "Account Screen",
+  "uid": "account_screen",
+  "schema": [
+    {
+      "data_type": "text",
+      "display_name": "Title",
+      "uid": "title",
+      "field_metadata": {
+        "_default": true,
+        "version": 3
+      },
+      "mandatory": true,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": true
+    },
+    {
+      "data_type": "text",
+      "display_name": "Greeting",
+      "uid": "greeting",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "Shown before the user's first name, for example \"Hello\".",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Member status",
+      "uid": "member_status",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Non-member status",
+      "uid": "non_member_status",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Miles label",
+      "uid": "miles_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Miles hint",
+      "uid": "miles_hint",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "number",
+      "display_name": "Sample miles balance",
+      "uid": "miles",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "Shown to members. A real app would load it from the loyalty system."
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Member benefits",
+      "uid": "member_benefits",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3,
+        "multiline": true
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Join pitch",
+      "uid": "join_pitch",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3,
+        "multiline": true
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Join button label",
+      "uid": "join_button_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Leave button label",
+      "uid": "leave_button_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Sign out label",
+      "uid": "sign_out_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Error message",
+      "uid": "error_message",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "Shown when joining or leaving fails.",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    }
+  ],
+  "description": "FlyStride Rewards copy on the account screen.",
+  "options": {
+    "is_page": false,
+    "singleton": true,
+    "sub_title": [],
+    "title": "title"
+  }
+}

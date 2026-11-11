@@ -1,0 +1,39 @@
+[
+  {
+    "shortUid": "0",
+    "name": "Home screen offer",
+    "description": "Shows FlyStride Rewards members their own offer on the home screen.",
+    "__type": "SEGMENTED",
+    "project": "6af2c8f16f3c587fe09debf4",
+    "status": "ACTIVE",
+    "createdBy": "blte21b42e842d20dcb",
+    "updatedBy": "blte21b42e842d20dcb",
+    "referredAudiences": [
+      "6af2c8f27b39840e1487b4d5"
+    ],
+    "referredLyticsAudiences": [
+      "3ac52093b8f0c7ce1b9023dbce0fe85b"
+    ],
+    "referredEvents": [],
+    "tags": [],
+    "createdAt": "2026-11-10T07:34:10.618Z",
+    "updatedAt": "2026-11-10T08:22:32.796Z",
+    "hasDraft": false,
+    "latestVersion": "6af2d4486f3c587fe09ded69",
+    "_cms": {
+      "lastSyncAttemptAt": "2026-11-10T08:22:32.795Z",
+      "syncStatus": "SUCCESS",
+      "variantGroup": "cse8df0c3e3b5ddca1",
+      "variants": {
+        "0": "csaee1cc23ea795916"
+      }
+    },
+    "activatedAt": "2026-11-10T08:22:32.055Z",
+    "activatedBy": "blte21b42e842d20dcb",
+    "uid": "6af2c8f29d164a8ac7628963",
+    "priority": 1,
+    "createdByUserName": "",
+    "updatedByUserName": "",
+    "activatedByUserName": ""
+  }
+]

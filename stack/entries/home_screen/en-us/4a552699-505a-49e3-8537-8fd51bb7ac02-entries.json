@@ -1,0 +1,76 @@
+{
+  "bltd381136501af4ba9": {
+    "title": "Home Screen",
+    "offer": {
+      "eyebrow": "FlyStride Rewards",
+      "heading": "Earn miles on every trip",
+      "body": "Join free for priority boarding, lounge discounts and bonus miles.",
+      "cta_label": "Join now",
+      "cta_target": "account",
+      "icon": "star-outline"
+    },
+    "tags": [],
+    "locale": "en-us",
+    "ACL": {},
+    "uid": "bltd381136501af4ba9",
+    "_version": 4,
+    "_in_progress": false,
+    "quick_actions": [
+      {
+        "label": "Boarding pass",
+        "icon": "qr-code-outline",
+        "_metadata": {
+          "uid": "cs99d129627d4dc3ac"
+        }
+      },
+      {
+        "label": "Trip details",
+        "icon": "briefcase-outline",
+        "_metadata": {
+          "uid": "csf4765e4b0d1647fe"
+        }
+      },
+      {
+        "label": "Trip options",
+        "icon": "options-outline",
+        "_metadata": {
+          "uid": "cs026036c33face103"
+        }
+      }
+    ],
+    "section_heading": "Travel with confidence",
+    "tiles": [
+      {
+        "title": "Health and safety",
+        "icon": "shield-checkmark-outline",
+        "_metadata": {
+          "uid": "cs16d08187454d1022"
+        }
+      },
+      {
+        "title": "Travel updates",
+        "icon": "information-circle-outline",
+        "_metadata": {
+          "uid": "csd3217e398f2ea83b"
+        }
+      }
+    ],
+    "upcoming_trip": [
+      {
+        "uid": "blt594c17ab7fa31ede",
+        "_content_type_uid": "trip"
+      }
+    ],
+    "board_time_label": "Est. board time",
+    "gate_label": "Gate",
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T08:21:58.121Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 4
+      }
+    ]
+  }
+}

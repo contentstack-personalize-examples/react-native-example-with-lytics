@@ -1,0 +1,32 @@
+{
+  "bltd10dd0c9a2779bc8": {
+    "title": "Account Screen",
+    "greeting": "Hello",
+    "member_status": "FlyStride Rewards · Member",
+    "non_member_status": "Not a Rewards member yet",
+    "miles_label": "Miles",
+    "miles_hint": "Miles never expire",
+    "miles": 12480,
+    "member_benefits": "Your benefits: priority boarding, lounge access and bonus miles on every flight.",
+    "join_pitch": "Join FlyStride Rewards for free. Get priority boarding, lounge access and bonus miles.",
+    "join_button_label": "Join FlyStride Rewards",
+    "leave_button_label": "Leave FlyStride Rewards",
+    "sign_out_label": "Sign out",
+    "error_message": "Something went wrong. Please try again.",
+    "locale": "en-us",
+    "uid": "bltd10dd0c9a2779bc8",
+    "ACL": {},
+    "_version": 3,
+    "tags": [],
+    "_in_progress": false,
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T08:21:54.841Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 3
+      }
+    ]
+  }
+}
