@@ -1,0 +1,281 @@
+{
+  "title": "Trip",
+  "uid": "trip",
+  "schema": [
+    {
+      "data_type": "text",
+      "display_name": "Title",
+      "uid": "title",
+      "field_metadata": {
+        "_default": true,
+        "version": 3
+      },
+      "mandatory": true,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": true
+    },
+    {
+      "data_type": "text",
+      "display_name": "Date",
+      "uid": "date",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "For example Friday, November 20.",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "From city",
+      "uid": "from_city",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "From airport code",
+      "uid": "from_code",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "To city",
+      "uid": "to_city",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "To airport code",
+      "uid": "to_code",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Flight number",
+      "uid": "flight",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Status",
+      "uid": "status",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Boarding time",
+      "uid": "boarding",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Departure time",
+      "uid": "departs",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Arrival time",
+      "uid": "arrives",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Departure gate",
+      "uid": "gate",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Arrival gate",
+      "uid": "arrival_gate",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Duration",
+      "uid": "duration",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Check-in status",
+      "uid": "check_in_status",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "For example Checked in.",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "group",
+      "display_name": "Travelers",
+      "uid": "travelers",
+      "field_metadata": {
+        "description": "",
+        "instruction": ""
+      },
+      "schema": [
+        {
+          "data_type": "text",
+          "display_name": "Name",
+          "uid": "name",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        },
+        {
+          "data_type": "text",
+          "display_name": "Seat",
+          "uid": "seat",
+          "field_metadata": {
+            "description": "",
+            "default_value": "",
+            "instruction": "",
+            "version": 3
+          },
+          "mandatory": false,
+          "multiple": false,
+          "non_localizable": false,
+          "unique": false
+        }
+      ],
+      "mandatory": false,
+      "multiple": true,
+      "non_localizable": false,
+      "unique": false
+    }
+  ],
+  "description": "A booking shown in the app. A real app would load bookings from its booking system.",
+  "options": {
+    "is_page": false,
+    "singleton": false,
+    "sub_title": [],
+    "title": "title"
+  }
+}

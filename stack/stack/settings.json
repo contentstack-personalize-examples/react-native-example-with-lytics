@@ -1,0 +1,15 @@
+{
+  "stack_variables": {},
+  "discrete_variables": {
+    "cms": true,
+    "_version": 3
+  },
+  "live_preview": {},
+  "visual_builder": {},
+  "timeline": {},
+  "disable_fallback_publish": true,
+  "entries": {},
+  "am_v2": {
+    "linked_workspaces": []
+  }
+}

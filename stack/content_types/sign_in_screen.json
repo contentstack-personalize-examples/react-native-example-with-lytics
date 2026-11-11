@@ -1,0 +1,101 @@
+{
+  "title": "Sign In Screen",
+  "uid": "sign_in_screen",
+  "schema": [
+    {
+      "data_type": "text",
+      "display_name": "Title",
+      "uid": "title",
+      "field_metadata": {
+        "_default": true,
+        "version": 3
+      },
+      "mandatory": true,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": true
+    },
+    {
+      "data_type": "text",
+      "display_name": "Heading",
+      "uid": "heading",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Subheading",
+      "uid": "subheading",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Email label",
+      "uid": "email_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Email placeholder",
+      "uid": "email_placeholder",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    },
+    {
+      "data_type": "text",
+      "display_name": "Button label",
+      "uid": "button_label",
+      "field_metadata": {
+        "description": "",
+        "default_value": "",
+        "instruction": "",
+        "version": 3
+      },
+      "mandatory": false,
+      "multiple": false,
+      "non_localizable": false,
+      "unique": false
+    }
+  ],
+  "description": "The screen shown before the user signs in.",
+  "options": {
+    "is_page": false,
+    "singleton": true,
+    "sub_title": [],
+    "title": "title"
+  }
+}

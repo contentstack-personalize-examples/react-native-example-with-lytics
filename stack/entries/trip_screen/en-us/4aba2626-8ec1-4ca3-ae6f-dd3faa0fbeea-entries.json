@@ -1,0 +1,30 @@
+{
+  "blt348f96638b5c8b49": {
+    "title": "Trip Screen",
+    "route_connector": "to",
+    "boarding_label": "Boarding",
+    "gate_label": "Gate",
+    "departs_label": "Depart",
+    "arrives_label": "Arrive",
+    "arrival_gate_label": "Gate",
+    "duration_label": "Duration",
+    "flight_status_link": "View flight status",
+    "travelers_heading": "Travelers",
+    "seat_map_link": "View seat map",
+    "locale": "en-us",
+    "uid": "blt348f96638b5c8b49",
+    "ACL": {},
+    "_version": 3,
+    "tags": [],
+    "_in_progress": false,
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T08:21:51.565Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 3
+      }
+    ]
+  }
+}
