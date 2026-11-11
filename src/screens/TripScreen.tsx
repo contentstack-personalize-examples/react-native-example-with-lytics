@@ -2,14 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { StatusPill } from '../components/StatusPill';
-import { trip } from '../lib/trip';
+import type { Trip, TripScreenContent } from '../lib/content';
 import { colors } from '../theme';
 
-export function TripScreen() {
+type Props = { trip: Trip | null; content: TripScreenContent };
+
+export function TripScreen({ trip, content }: Props) {
+  if (!trip) return null;
   return (
     <View>
       <Text style={styles.band}>
-        {trip.fromCode} to {trip.toCode}
+        {trip.fromCode} {content.routeConnector} {trip.toCode}
       </Text>
 
       <View style={styles.section}>
@@ -18,31 +21,32 @@ export function TripScreen() {
           <StatusPill label={trip.status} />
         </View>
         <Text style={styles.route}>
-          {trip.fromCity} to{'\n'}
+          {trip.fromCity} {content.routeConnector}
+          {'\n'}
           {trip.toCity}
         </Text>
         <View style={styles.grid}>
-          <Field label="Boarding" value={trip.boarding} />
-          <Field label="Gate" value={trip.gate} />
-          <Field label="Depart" value={trip.departs} />
-          <Field label="Arrive" value={trip.arrives} />
-          <Field label="Gate" value={trip.arrivalGate} />
-          <Field label="Duration" value={trip.duration} />
+          <Field label={content.boardingLabel} value={trip.boarding} />
+          <Field label={content.gateLabel} value={trip.gate} />
+          <Field label={content.departsLabel} value={trip.departs} />
+          <Field label={content.arrivesLabel} value={trip.arrives} />
+          <Field label={content.arrivalGateLabel} value={trip.arrivalGate} />
+          <Field label={content.durationLabel} value={trip.duration} />
         </View>
-        <Link label="View flight status" />
+        <Link label={content.flightStatusLink} />
       </View>
 
       <View style={styles.gap} />
 
       <View style={styles.section}>
-        <Text style={styles.heading}>Travelers</Text>
+        <Text style={styles.heading}>{content.travelersHeading}</Text>
         {trip.travelers.map((t) => (
           <View key={t.name} style={styles.traveler}>
             <Text style={styles.travelerName}>{t.name}</Text>
             <Text style={styles.seat}>{t.seat}</Text>
           </View>
         ))}
-        <Link label="View seat map" />
+        <Link label={content.seatMapLink} />
       </View>
     </View>
   );

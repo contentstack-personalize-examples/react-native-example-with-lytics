@@ -2,82 +2,96 @@ import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { StatusPill } from '../components/StatusPill';
-import { contentFor } from '../lib/content';
-import { trip } from '../lib/trip';
+import type { HomeContent } from '../lib/content';
 import { colors } from '../theme';
 import type { Tab } from '../components/TabBar';
 
 type Props = {
-  variant: string | null;
+  /** The home screen entry from Contentstack, for the user's experiences; `null` until it loads. */
+  home: HomeContent | null;
   loading: boolean;
   error: string | null;
   onNavigate: (tab: Tab) => void;
 };
 
-export function HomeScreen({ variant, loading, error, onNavigate }: Props) {
-  const offer = contentFor(variant);
+/** Alternating backgrounds for the tiles. */
+const TILE_TINTS = ['#dbe7f6', '#e6e9ef'];
+
+export function HomeScreen({ home, loading, error, onNavigate }: Props) {
+  const offer = home?.offer ?? null;
+  const trip = home?.trip ?? null;
   return (
     <View>
-      <View style={styles.tripCard}>
-        <Text style={styles.date}>{trip.date}</Text>
-        <Text style={styles.route}>
-          {trip.fromCity} → {trip.toCity}
-        </Text>
-        <View style={styles.divider} />
-        <Text style={styles.checkedIn}>Checked in</Text>
-        <View style={styles.flightRow}>
-          <Text style={styles.flight}>{trip.flight}</Text>
-          <Text style={styles.sep}>|</Text>
-          <StatusPill label={trip.status} />
-        </View>
-        <View style={styles.timesRow}>
-          <View style={styles.timeCol}>
-            <Text style={styles.timeLabel}>EST. BOARD TIME</Text>
-            <Text style={styles.timeValue}>{trip.boarding}</Text>
+      {trip && home && (
+        <View style={styles.tripCard}>
+          <Text style={styles.date}>{trip.date}</Text>
+          <Text style={styles.route}>
+            {trip.fromCity} → {trip.toCity}
+          </Text>
+          <View style={styles.divider} />
+          <Text style={styles.checkedIn}>{trip.checkInStatus}</Text>
+          <View style={styles.flightRow}>
+            <Text style={styles.flight}>{trip.flight}</Text>
+            <Text style={styles.sep}>|</Text>
+            <StatusPill label={trip.status} />
           </View>
-          <View style={styles.timeCol}>
-            <Text style={styles.timeLabel}>GATE</Text>
-            <Text style={styles.timeValue}>{trip.gate}</Text>
+          <View style={styles.timesRow}>
+            <View style={styles.timeCol}>
+              <Text style={styles.timeLabel}>{home.boardTimeLabel}</Text>
+              <Text style={styles.timeValue}>{trip.boarding}</Text>
+            </View>
+            <View style={styles.timeCol}>
+              <Text style={styles.timeLabel}>{home.gateLabel}</Text>
+              <Text style={styles.timeValue}>{trip.gate}</Text>
+            </View>
+          </View>
+          <View style={styles.actions}>
+            {home.quickActions.map((a) => (
+              <Action key={a.label} icon={a.icon} label={a.label} onPress={() => onNavigate('trips')} />
+            ))}
           </View>
         </View>
-        <View style={styles.actions}>
-          <Action icon="qr-code-outline" label="Boarding pass" onPress={() => onNavigate('trips')} />
-          <Action icon="briefcase-outline" label="Trip details" onPress={() => onNavigate('trips')} />
-          <Action icon="options-outline" label="Trip options" onPress={() => onNavigate('trips')} />
-        </View>
-      </View>
+      )}
 
       <View style={styles.body}>
         {error && <Text style={styles.error}>{error}</Text>}
 
-        <Pressable
-          style={styles.offer}
-          onPress={() => onNavigate(offer.target)}
-          accessibilityRole="button"
-          accessibilityLabel={offer.title}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.navy} />
-          ) : (
-            <>
-              <View style={styles.offerIcon}>
-                <Ionicons name={offer.icon} size={22} color={colors.navy} />
-              </View>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={styles.offerEyebrow}>{offer.eyebrow}</Text>
-                <Text style={styles.offerTitle}>{offer.title}</Text>
-                <Text style={styles.offerBody}>{offer.body}</Text>
-                <Text style={styles.offerCta}>{offer.cta} ›</Text>
-              </View>
-            </>
-          )}
-        </Pressable>
+        {(loading || offer) && (
+          <Pressable
+            style={styles.offer}
+            onPress={offer ? () => onNavigate(offer.target) : undefined}
+            disabled={!offer}
+            accessibilityRole="button"
+            accessibilityLabel={offer?.title}
+          >
+            {loading || !offer ? (
+              <ActivityIndicator color={colors.navy} />
+            ) : (
+              <>
+                <View style={styles.offerIcon}>
+                  <Ionicons name={offer.icon} size={22} color={colors.navy} />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={styles.offerEyebrow}>{offer.eyebrow}</Text>
+                  <Text style={styles.offerTitle}>{offer.title}</Text>
+                  <Text style={styles.offerBody}>{offer.body}</Text>
+                  <Text style={styles.offerCta}>{offer.cta} ›</Text>
+                </View>
+              </>
+            )}
+          </Pressable>
+        )}
 
-        <Text style={styles.sectionTitle}>Travel with confidence</Text>
-        <View style={styles.tiles}>
-          <Tile icon="shield-checkmark-outline" title="Health and safety" tint="#dbe7f6" />
-          <Tile icon="information-circle-outline" title="Travel updates" tint="#e6e9ef" />
-        </View>
+        {home && (
+          <>
+            <Text style={styles.sectionTitle}>{home.sectionHeading}</Text>
+            <View style={styles.tiles}>
+              {home.tiles.map((t, i) => (
+                <Tile key={t.title} icon={t.icon} title={t.title} tint={TILE_TINTS[i % TILE_TINTS.length]} />
+              ))}
+            </View>
+          </>
+        )}
       </View>
     </View>
   );
@@ -131,7 +145,7 @@ const styles = StyleSheet.create({
   sep: { color: 'rgba(255,255,255,0.5)' },
   timesRow: { flexDirection: 'row', gap: 40, marginTop: 16 },
   timeCol: { alignItems: 'center' },
-  timeLabel: { color: '#c3cedd', fontSize: 11, letterSpacing: 0.5 },
+  timeLabel: { color: '#c3cedd', fontSize: 11, letterSpacing: 0.5, textTransform: 'uppercase' },
   timeValue: { color: '#fff', fontSize: 18, fontWeight: '700', marginTop: 2 },
   actions: { flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch', marginTop: 20 },
   action: { alignItems: 'center', gap: 6, width: 90 },

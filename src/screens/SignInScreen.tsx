@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import type { SignInContent } from '../lib/content';
 import { colors } from '../theme';
 
 type Props = {
+  content: SignInContent;
   onSignIn: (email: string) => Promise<void>;
 };
 
-export function SignInScreen({ onSignIn }: Props) {
+export function SignInScreen({ content, onSignIn }: Props) {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const valid = /\S+@\S+\.\S+/.test(email.trim());
@@ -24,20 +26,20 @@ export function SignInScreen({ onSignIn }: Props) {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.title}>Sign in</Text>
-      <Text style={styles.subtitle}>Sign in to see your trips and offers.</Text>
-      <Text style={styles.label}>Email</Text>
+      <Text style={styles.title}>{content.heading}</Text>
+      <Text style={styles.subtitle}>{content.subheading}</Text>
+      <Text style={styles.label}>{content.emailLabel}</Text>
       <TextInput
         value={email}
         onChangeText={setEmail}
-        placeholder="you@example.com"
+        placeholder={content.emailPlaceholder}
         placeholderTextColor={colors.muted}
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="email"
         keyboardType="email-address"
         style={styles.input}
-        accessibilityLabel="Email"
+        accessibilityLabel={content.emailLabel}
         onSubmitEditing={submit}
       />
       <Pressable
@@ -46,7 +48,7 @@ export function SignInScreen({ onSignIn }: Props) {
         style={({ pressed }) => [styles.button, !valid && { opacity: 0.5 }, pressed && { opacity: 0.85 }]}
         accessibilityRole="button"
       >
-        {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign in</Text>}
+        {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>{content.buttonLabel}</Text>}
       </Pressable>
     </View>
   );

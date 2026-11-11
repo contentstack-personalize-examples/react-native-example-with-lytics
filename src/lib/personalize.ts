@@ -5,7 +5,7 @@
  * exists (web). The app passes the user UID in explicitly on every call and keeps it in
  * AsyncStorage (localStorage on web), so the same code path runs on web and on a phone.
  *
- * Each call to `fetchVariant` fetches a fresh manifest. It sends the Lytics identity as the
+ * Each call to `fetchVariantAliases` fetches a fresh manifest. It sends the Lytics identity as the
  * `X-Lytics-Id-Field` / `X-Lytics-Id-Value` headers, so the edge resolves Lytics audiences
  * server-side, with no Lytics JS Tag.
  */
@@ -15,16 +15,19 @@ import type { AppConfig } from './config';
 
 export type VariantResult = {
   userUid: string;
-  /** The active variant short UID for the home page experience; `null` means the default content. */
-  variant: string | null;
+  /**
+   * The variant aliases of every active experience the user is in, for example
+   * `cs_personalize_0_0`. The Delivery API uses them to return entry variants.
+   */
+  variantAliases: string[];
 };
 
 type PersonalizeConfig = Pick<
   AppConfig,
-  'personalizeProjectUid' | 'personalizeEdgeApiUrl' | 'experienceShortUid' | 'lyticsIdField'
+  'personalizeProjectUid' | 'personalizeEdgeApiUrl' | 'lyticsIdField'
 >;
 
-export async function fetchVariant(
+export async function fetchVariantAliases(
   config: PersonalizeConfig,
   lyticsId: string,
   userUid: string | null,
@@ -39,7 +42,7 @@ export async function fetchVariant(
   if (!resolvedUid) {
     throw new Error('Personalize did not return a user UID');
   }
-  return { userUid: resolvedUid, variant: sdk.getActiveVariant(config.experienceShortUid) };
+  return { userUid: resolvedUid, variantAliases: sdk.getVariantAliases() };
 }
 
 /**

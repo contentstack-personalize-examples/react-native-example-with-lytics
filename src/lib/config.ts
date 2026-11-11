@@ -3,13 +3,17 @@
  *
  * Expo inlines `EXPO_PUBLIC_*` variables at build time, and only when they are read with
  * static dot access (`process.env.EXPO_PUBLIC_X`), so each one is listed explicitly here.
- * These values end up in the app bundle: never put a secret in them.
+ * These values end up in the app bundle. The delivery token is read-only and is meant for
+ * client apps, but never put a management token or any other secret in them.
  */
 
 export type AppConfig = {
+  stackApiKey: string;
+  deliveryToken: string;
+  environment: string;
+  deliveryApiHost: string;
   personalizeProjectUid: string;
   personalizeEdgeApiUrl: string;
-  experienceShortUid: string;
   lyticsAccountId: string;
   lyticsApiUrl: string;
   lyticsCollectStream: string;
@@ -22,12 +26,14 @@ export type RawEnv = Record<string, string | undefined>;
 
 export function readEnv(): RawEnv {
   return {
+    EXPO_PUBLIC_CONTENTSTACK_API_KEY: process.env.EXPO_PUBLIC_CONTENTSTACK_API_KEY,
+    EXPO_PUBLIC_CONTENTSTACK_DELIVERY_TOKEN: process.env.EXPO_PUBLIC_CONTENTSTACK_DELIVERY_TOKEN,
+    EXPO_PUBLIC_CONTENTSTACK_ENVIRONMENT: process.env.EXPO_PUBLIC_CONTENTSTACK_ENVIRONMENT,
+    EXPO_PUBLIC_CONTENTSTACK_DELIVERY_API_HOST: process.env.EXPO_PUBLIC_CONTENTSTACK_DELIVERY_API_HOST,
     EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID:
       process.env.EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID,
     EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EDGE_API_URL:
       process.env.EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EDGE_API_URL,
-    EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID:
-      process.env.EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID,
     EXPO_PUBLIC_LYTICS_ACCOUNT_ID: process.env.EXPO_PUBLIC_LYTICS_ACCOUNT_ID,
     EXPO_PUBLIC_LYTICS_API_URL: process.env.EXPO_PUBLIC_LYTICS_API_URL,
     EXPO_PUBLIC_LYTICS_COLLECT_STREAM: process.env.EXPO_PUBLIC_LYTICS_COLLECT_STREAM,
@@ -38,8 +44,10 @@ export function readEnv(): RawEnv {
 }
 
 const REQUIRED = [
+  'EXPO_PUBLIC_CONTENTSTACK_API_KEY',
+  'EXPO_PUBLIC_CONTENTSTACK_DELIVERY_TOKEN',
+  'EXPO_PUBLIC_CONTENTSTACK_ENVIRONMENT',
   'EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID',
-  'EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID',
   'EXPO_PUBLIC_LYTICS_ACCOUNT_ID',
   'EXPO_PUBLIC_LYTICS_JOIN_EVENT',
 ] as const;
@@ -80,12 +88,15 @@ export function parseConfig(env: RawEnv): ConfigResult {
   return {
     ok: true,
     config: {
+      stackApiKey: env.EXPO_PUBLIC_CONTENTSTACK_API_KEY!.trim(),
+      deliveryToken: env.EXPO_PUBLIC_CONTENTSTACK_DELIVERY_TOKEN!.trim(),
+      environment: env.EXPO_PUBLIC_CONTENTSTACK_ENVIRONMENT!.trim(),
+      deliveryApiHost: env.EXPO_PUBLIC_CONTENTSTACK_DELIVERY_API_HOST?.trim() || 'cdn.contentstack.io',
       personalizeProjectUid: env.EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_PROJECT_UID!.trim(),
       personalizeEdgeApiUrl: trimSlash(
         env.EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EDGE_API_URL?.trim() ||
           'https://personalize-edge.contentstack.com',
       ),
-      experienceShortUid: env.EXPO_PUBLIC_CONTENTSTACK_PERSONALIZE_EXPERIENCE_SHORT_UID!.trim(),
       lyticsAccountId: env.EXPO_PUBLIC_LYTICS_ACCOUNT_ID!.trim(),
       lyticsApiUrl: trimSlash(env.EXPO_PUBLIC_LYTICS_API_URL?.trim() || 'https://api.lytics.io'),
       lyticsCollectStream: env.EXPO_PUBLIC_LYTICS_COLLECT_STREAM?.trim() || 'default',

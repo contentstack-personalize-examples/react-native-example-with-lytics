@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { AppConfig } from './lib/config';
+import { fetchScreensContent, fetchShellContent, type ScreensContent, type ShellContent } from './lib/content';
 import { sendLyticsEvent } from './lib/lytics';
-import { clearBrowserState, fetchVariant } from './lib/personalize';
+import { clearBrowserState, fetchVariantAliases } from './lib/personalize';
 import { clearUser, loadUser, saveUser, type StoredUser } from './lib/storage';
 
 export type AppState = {
   ready: boolean;
   user: StoredUser | null;
-  /** The active variant of the home page experience; `null` means the default content. */
-  variant: string | null;
+  /** Navigation and sign-in content from Contentstack; `null` until it loads. */
+  shell: ShellContent | null;
+  /** Set when the content shown before sign-in couldn't load. */
+  shellError: boolean;
+  /** The signed-in screens' content, for the user's experiences; `null` until it loads. */
+  screens: ScreensContent | null;
   loading: boolean;
   error: string | null;
 };
@@ -17,7 +22,9 @@ export type AppState = {
 const initialState: AppState = {
   ready: false,
   user: null,
-  variant: null,
+  shell: null,
+  shellError: false,
+  screens: null,
   loading: false,
   error: null,
 };
@@ -41,7 +48,7 @@ export function useAppState(config: AppConfig) {
   const requestVariant = useCallback(async () => {
     const user = userRef.current;
     if (!user) throw new Error('No user is signed in');
-    const result = await fetchVariant(config, user.lyticsId, user.userUid);
+    const result = await fetchVariantAliases(config, user.lyticsId, user.userUid);
     if (result.userUid !== user.userUid) {
       await setUser({ ...user, userUid: result.userUid });
     }
@@ -52,15 +59,26 @@ export function useAppState(config: AppConfig) {
     if (!userRef.current) return;
     patch({ loading: true, error: null });
     try {
-      const result = await requestVariant();
-      patch({ variant: result.variant, loading: false });
+      const { variantAliases } = await requestVariant();
+      const screens = await fetchScreensContent(config, variantAliases);
+      patch({ screens, loading: false });
     } catch {
-      patch({ loading: false, error: "We couldn't load your offers. Pull down to try again." });
+      patch({ loading: false, error: "We couldn't load your content. Pull down to try again." });
     }
-  }, [patch, requestVariant]);
+  }, [config, patch, requestVariant]);
 
-  // Restore a signed-in user on launch.
+  const loadShell = useCallback(async () => {
+    patch({ shellError: false });
+    try {
+      patch({ shell: await fetchShellContent(config) });
+    } catch {
+      patch({ shellError: true });
+    }
+  }, [config, patch]);
+
+  // Load the content shown before sign-in, and restore a signed-in user, on launch.
   useEffect(() => {
+    loadShell();
     loadUser().then((user) => {
       userRef.current = user;
       patch({ ready: true, user });
@@ -96,7 +114,7 @@ export function useAppState(config: AppConfig) {
     userRef.current = null;
     await clearUser();
     clearBrowserState();
-    setState({ ...initialState, ready: true });
+    setState((s) => ({ ...initialState, ready: true, shell: s.shell }));
   }, []);
 
   return {
@@ -104,6 +122,7 @@ export function useAppState(config: AppConfig) {
     signIn,
     signOut,
     reload: loadContent,
+    reloadShell: loadShell,
     joinRewards: () => setRewardsMember(true),
     leaveRewards: config.leaveEvent ? () => setRewardsMember(false) : null,
   };

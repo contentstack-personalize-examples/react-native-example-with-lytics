@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { miles } from '../lib/trip';
+import type { AccountContent } from '../lib/content';
 import { colors } from '../theme';
 
 type Props = {
+  content: AccountContent;
   email: string;
   isMember: boolean;
   onJoin: () => Promise<void>;
@@ -19,7 +20,7 @@ function firstName(email: string): string {
   return local ? local[0].toUpperCase() + local.slice(1) : 'there';
 }
 
-export function AccountScreen({ email, isMember, onJoin, onLeave, onSignOut }: Props) {
+export function AccountScreen({ content, email, isMember, onJoin, onLeave, onSignOut }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,7 +30,7 @@ export function AccountScreen({ email, isMember, onJoin, onLeave, onSignOut }: P
     try {
       await action();
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError(content.errorMessage);
     } finally {
       setBusy(false);
     }
@@ -39,29 +40,29 @@ export function AccountScreen({ email, isMember, onJoin, onLeave, onSignOut }: P
     <View style={styles.wrap}>
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Text style={styles.hello}>Hello, {firstName(email)}</Text>
+          <Text style={styles.hello}>
+            {content.greeting}, {firstName(email)}
+          </Text>
           <Ionicons name="bookmark" size={20} color={colors.muted} />
         </View>
         <Text style={styles.email}>{email}</Text>
-        <Text style={styles.tier}>{isMember ? 'FlyStride Rewards · Member' : 'Not a Rewards member yet'}</Text>
+        <Text style={styles.tier}>{isMember ? content.memberStatus : content.nonMemberStatus}</Text>
 
         <View style={styles.divider} />
 
         <View style={styles.row}>
           <View>
-            <Text style={styles.rowLabel}>Miles</Text>
-            <Text style={styles.rowHint}>Miles never expire</Text>
+            <Text style={styles.rowLabel}>{content.milesLabel}</Text>
+            <Text style={styles.rowHint}>{content.milesHint}</Text>
           </View>
-          <Text style={styles.rowValue}>{isMember ? miles.toLocaleString('en-US') : '—'}</Text>
+          <Text style={styles.rowValue}>{isMember && content.miles !== null ? content.miles.toLocaleString('en-US') : '—'}</Text>
         </View>
 
         <View style={styles.divider} />
 
         {isMember ? (
           <>
-            <Text style={styles.benefits}>
-              Your benefits: priority boarding, lounge access and bonus miles on every flight.
-            </Text>
+            <Text style={styles.benefits}>{content.memberBenefits}</Text>
             {onLeave && (
               <Pressable
                 onPress={() => run(onLeave)}
@@ -72,16 +73,14 @@ export function AccountScreen({ email, isMember, onJoin, onLeave, onSignOut }: P
                 {busy ? (
                   <ActivityIndicator color={colors.link} />
                 ) : (
-                  <Text style={[styles.buttonText, { color: colors.link }]}>Leave FlyStride Rewards</Text>
+                  <Text style={[styles.buttonText, { color: colors.link }]}>{content.leaveButtonLabel}</Text>
                 )}
               </Pressable>
             )}
           </>
         ) : (
           <>
-            <Text style={styles.benefits}>
-              Join FlyStride Rewards for free. Get priority boarding, lounge access and bonus miles.
-            </Text>
+            <Text style={styles.benefits}>{content.joinPitch}</Text>
             <Pressable
               onPress={() => run(onJoin)}
               disabled={busy}
@@ -91,7 +90,7 @@ export function AccountScreen({ email, isMember, onJoin, onLeave, onSignOut }: P
               {busy ? (
                 <ActivityIndicator color="#fff" />
               ) : (
-                <Text style={styles.buttonText}>Join FlyStride Rewards</Text>
+                <Text style={styles.buttonText}>{content.joinButtonLabel}</Text>
               )}
             </Pressable>
           </>
@@ -101,7 +100,7 @@ export function AccountScreen({ email, isMember, onJoin, onLeave, onSignOut }: P
 
       <Pressable onPress={onSignOut} style={styles.signOut} accessibilityRole="button">
         <Ionicons name="log-out-outline" size={18} color={colors.link} />
-        <Text style={styles.signOutText}>Sign out</Text>
+        <Text style={styles.signOutText}>{content.signOutLabel}</Text>
       </Pressable>
     </View>
   );

@@ -1,11 +1,12 @@
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { TabBar, type Tab } from './src/components/TabBar';
 import { TopBar } from './src/components/TopBar';
 import { parseConfig, readEnv, type AppConfig } from './src/lib/config';
+import type { Navigation } from './src/lib/content';
 import { AccountScreen } from './src/screens/AccountScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { SignInScreen } from './src/screens/SignInScreen';
@@ -27,26 +28,41 @@ export default function App() {
   );
 }
 
-const TITLES: Record<Tab, string | undefined> = {
+const titles = (navigation: Navigation): Record<Tab, string | undefined> => ({
   home: undefined,
-  trips: 'Trip details',
-  account: 'My account',
-};
+  trips: navigation.tripScreenTitle,
+  account: navigation.accountScreenTitle,
+});
 
 function MainApp({ config }: { config: AppConfig }) {
-  const { state, signIn, signOut, reload, joinRewards, leaveRewards } = useAppState(config);
+  const { state, signIn, signOut, reload, reloadShell, joinRewards, leaveRewards } = useAppState(config);
   const [tab, setTab] = useState<Tab>('home');
 
-  if (!state.ready) {
+  if (state.shellError) {
+    return (
+      <>
+        <TopBar />
+        <View style={styles.shellError}>
+          <Text style={styles.errorBody}>We couldn't load the app's content. Check your connection and try again.</Text>
+          <Pressable onPress={reloadShell} accessibilityRole="button" style={styles.retry}>
+            <Text style={styles.retryText}>Try again</Text>
+          </Pressable>
+        </View>
+      </>
+    );
+  }
+
+  if (!state.ready || !state.shell) {
     return <ActivityIndicator style={{ marginTop: 120 }} color={colors.navy} />;
   }
+  const { navigation, signIn: signInContent } = state.shell;
 
   if (!state.user) {
     return (
       <>
-        <TopBar />
+        <TopBar brandName={navigation.brandName} />
         <ScrollView style={styles.content}>
-          <SignInScreen onSignIn={signIn} />
+          <SignInScreen content={signInContent} onSignIn={signIn} />
         </ScrollView>
       </>
     );
@@ -65,7 +81,7 @@ function MainApp({ config }: { config: AppConfig }) {
 
   return (
     <>
-      <TopBar title={TITLES[tab]} onBack={tab === 'home' ? undefined : () => go('home')} />
+      <TopBar title={titles(navigation)[tab]} brandName={navigation.brandName} onBack={tab === 'home' ? undefined : () => go('home')} />
       <ScrollView
         style={styles.content}
         refreshControl={
@@ -75,11 +91,15 @@ function MainApp({ config }: { config: AppConfig }) {
         }
       >
         {tab === 'home' && (
-          <HomeScreen variant={state.variant} loading={state.loading} error={state.error} onNavigate={go} />
+          <HomeScreen home={state.screens?.home ?? null} loading={state.loading} error={state.error} onNavigate={go} />
         )}
-        {tab === 'trips' && <TripScreen />}
-        {tab === 'account' && (
+        {tab !== 'home' && !state.screens && <ActivityIndicator style={{ marginTop: 60 }} color={colors.navy} />}
+        {tab === 'trips' && state.screens && (
+          <TripScreen trip={state.screens.home.trip} content={state.screens.tripScreen} />
+        )}
+        {tab === 'account' && state.screens && (
           <AccountScreen
+            content={state.screens.account}
             email={state.user.lyticsId}
             isMember={state.user.isRewardsMember}
             onJoin={joinRewards}
@@ -88,7 +108,7 @@ function MainApp({ config }: { config: AppConfig }) {
           />
         )}
       </ScrollView>
-      <TabBar active={tab} onChange={go} />
+      <TabBar navigation={navigation} active={tab} onChange={go} />
     </>
   );
 }
@@ -120,4 +140,7 @@ const styles = StyleSheet.create({
   errorTitle: { fontSize: 20, fontWeight: '700', color: colors.bad },
   errorBody: { color: colors.ink },
   errorItem: { color: colors.ink, fontFamily: 'monospace', fontSize: 13 },
+  shellError: { padding: 24, paddingTop: 48, gap: 16, alignItems: 'center' },
+  retry: { backgroundColor: colors.navy, borderRadius: 6, paddingVertical: 12, paddingHorizontal: 24 },
+  retryText: { color: '#fff', fontWeight: '600' },
 });
