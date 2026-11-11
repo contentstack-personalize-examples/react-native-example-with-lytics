@@ -1,0 +1,58 @@
+[
+  {
+    "name": "FlyStride Rewards member (placeholder)",
+    "key": "flystride_rewards_member",
+    "__type": "CUSTOM",
+    "description": "Placeholder so the experience survives the stack import. See LYTICS_SETUP.md.",
+    "project": "6af2c8f16f3c587fe09debf4",
+    "uid": "6af2c8f123902eed9789f9db"
+  },
+  {
+    "name": "Device Type",
+    "uid": "DEVICE_TYPE",
+    "__type": "PRESET",
+    "description": "Categorizes devices as Mobile, Tablet, or Desktop."
+  },
+  {
+    "name": "Operating System",
+    "uid": "OPERATING_SYSTEM",
+    "__type": "PRESET",
+    "description": "Categorizes platform as MacOS, Android, Windows, or iOS."
+  },
+  {
+    "name": "Query Parameters",
+    "uid": "QUERY_PARAMETERS",
+    "__type": "PRESET",
+    "description": "Checks for a query parameter in a web page's URL."
+  },
+  {
+    "name": "Referrer",
+    "uid": "REFERRER",
+    "__type": "PRESET",
+    "description": "Checks the URI of the web page that linked to the current page."
+  },
+  {
+    "name": "Country",
+    "uid": "COUNTRY",
+    "__type": "PRESET",
+    "description": "Allows targeting users based on the country they are visiting from."
+  },
+  {
+    "name": "Region",
+    "uid": "REGION",
+    "__type": "PRESET",
+    "description": "Allows targeting users based on the region or state they are visiting from."
+  },
+  {
+    "name": "City",
+    "uid": "CITY",
+    "__type": "PRESET",
+    "description": "Allows targeting users based on the city they are visiting from."
+  },
+  {
+    "name": "Date And Time",
+    "uid": "DATE_AND_TIME",
+    "__type": "PRESET",
+    "description": "Helps defining audiences for a specific time range."
+  }
+]

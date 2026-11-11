@@ -1,0 +1,15 @@
+{
+  "urlPath": "/stacks",
+  "created_at": "2026-11-10T07:33:37.894Z",
+  "updated_at": "2026-11-10T07:33:37.993Z",
+  "uid": "blt87214d58b07687dc",
+  "name": "FlyStride Mobile",
+  "org_uid": "source_organization_uid",
+  "api_key": "source_stack_api_key",
+  "master_locale": "en-us",
+  "is_asset_download_public": true,
+  "global_search": true,
+  "stackHeaders": {
+    "api_key": "source_stack_api_key"
+  }
+}

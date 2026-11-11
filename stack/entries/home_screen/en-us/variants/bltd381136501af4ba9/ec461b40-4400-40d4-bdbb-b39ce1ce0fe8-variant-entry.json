@@ -1,0 +1,46 @@
+[
+  {
+    "_variant": {
+      "_change_set": [
+        "offer.eyebrow",
+        "offer.heading",
+        "offer.body",
+        "offer.cta_label",
+        "offer.cta_target",
+        "offer.icon"
+      ],
+      "_order": [],
+      "_instance_uid": "blt4ec50c563298486f2296",
+      "_base_entry_version": 1,
+      "_uid": "csaee1cc23ea795916"
+    },
+    "uid": "bltd381136501af4ba9",
+    "_version": 1,
+    "created_at": "2026-11-10T07:35:28.431Z",
+    "created_by": "blte21b42e842d20dcb",
+    "locale": "en-us",
+    "offer": {
+      "eyebrow": "Just for you",
+      "heading": "Your lounge pass is ready",
+      "body": "As a FlyStride Rewards member, your trip to New York City includes lounge access at ORD.",
+      "cta_label": "View trip",
+      "cta_target": "trips",
+      "icon": "cafe-outline"
+    },
+    "tags": [],
+    "updated_at": "2026-11-10T07:35:28.431Z",
+    "updated_by": "blte21b42e842d20dcb",
+    "_in_progress": false,
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T07:35:29.623Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 1,
+        "variant_uid": "csaee1cc23ea795916",
+        "entry_locale": "en-us"
+      }
+    ]
+  }
+]

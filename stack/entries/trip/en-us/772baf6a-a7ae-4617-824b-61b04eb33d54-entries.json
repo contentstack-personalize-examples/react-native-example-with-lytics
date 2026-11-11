@@ -1,0 +1,50 @@
+{
+  "blt594c17ab7fa31ede": {
+    "title": "ORD to LGA, November 20",
+    "date": "Friday, November 20",
+    "from_city": "Chicago",
+    "from_code": "ORD",
+    "to_city": "New York City",
+    "to_code": "LGA",
+    "flight": "FS 1249",
+    "status": "On time",
+    "boarding": "2:26 pm",
+    "departs": "3:06 pm",
+    "arrives": "6:32 pm",
+    "gate": "C24",
+    "arrival_gate": "45",
+    "duration": "2 hr 26m",
+    "check_in_status": "Checked in",
+    "travelers": [
+      {
+        "name": "Alex Morgan",
+        "seat": "10A",
+        "_metadata": {
+          "uid": "csaa5407e4b930b70e"
+        }
+      },
+      {
+        "name": "Sam Morgan",
+        "seat": "10B",
+        "_metadata": {
+          "uid": "cs8129faa3ccfde8e8"
+        }
+      }
+    ],
+    "locale": "en-us",
+    "uid": "blt594c17ab7fa31ede",
+    "ACL": {},
+    "_version": 3,
+    "tags": [],
+    "_in_progress": false,
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T08:21:48.510Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 3
+      }
+    ]
+  }
+}

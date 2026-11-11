@@ -1,0 +1,25 @@
+{
+  "blt2b9a4cced2b39e9b": {
+    "title": "Sign In Screen",
+    "heading": "Sign in",
+    "subheading": "Sign in to see your trips and offers.",
+    "email_label": "Email",
+    "email_placeholder": "you@example.com",
+    "button_label": "Sign in",
+    "locale": "en-us",
+    "uid": "blt2b9a4cced2b39e9b",
+    "ACL": {},
+    "_version": 3,
+    "tags": [],
+    "_in_progress": false,
+    "publish_details": [
+      {
+        "environment": "blt4b635280077cdc2e",
+        "locale": "en-us",
+        "time": "2026-11-10T08:21:45.183Z",
+        "user": "blte21b42e842d20dcb",
+        "version": 3
+      }
+    ]
+  }
+}

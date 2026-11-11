@@ -1,0 +1,17 @@
+[
+  {
+    "name": "FlyStride Mobile",
+    "organizationUid": "source_organization_uid",
+    "description": "Server-side Lytics audiences in a mobile app.\n- https://github.com/contentstack-personalize-examples/react-native-example-with-lytics",
+    "connectedStackApiKey": "source_stack_api_key",
+    "createdBy": "blte21b42e842d20dcb",
+    "updatedBy": "blte21b42e842d20dcb",
+    "createdAt": "2026-11-10T07:34:09.424Z",
+    "updatedAt": "2026-11-10T08:22:32.565Z",
+    "connectedLyticsProjectUid": "6a55df9b61d5f9f590543045",
+    "lyticsAccountId": "cd533c768af7ad227a3efd0fe935d1a7",
+    "uid": "6af2c8f16f3c587fe09debf4",
+    "createdByUserName": "",
+    "updatedByUserName": ""
+  }
+]

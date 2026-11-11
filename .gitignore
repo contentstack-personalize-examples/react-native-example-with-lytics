@@ -42,3 +42,9 @@ yarn-error.*
 
 # env files (credentials and project IDs live here, never commit them)
 .env
+
+# Contentstack CLI import logs
+logs/
+
+# Contentstack CLI import backups
+_backup_*/

@@ -1,0 +1,29 @@
+[
+  {
+    "experienceUid": "6af2c8f29d164a8ac7628963",
+    "versionNumber": 3,
+    "variants": [
+      {
+        "name": "Rewards members",
+        "__type": "SegmentedVariant",
+        "audiences": [
+          "6af2c8f27b39840e1487b4d5"
+        ],
+        "shortUid": "0",
+        "lyticsAudiences": [
+          "3ac52093b8f0c7ce1b9023dbce0fe85b"
+        ],
+        "audienceCombinationType": "OR"
+      }
+    ],
+    "status": "ACTIVE",
+    "createdBy": "blte21b42e842d20dcb",
+    "updatedBy": "blte21b42e842d20dcb",
+    "firstActivatedAt": "2026-11-10T08:22:32.054Z",
+    "createdAt": "2026-11-10T08:22:32.055Z",
+    "updatedAt": "2026-11-10T08:22:32.055Z",
+    "uid": "6af2d4486f3c587fe09ded69",
+    "createdByUserName": "",
+    "updatedByUserName": ""
+  }
+]
